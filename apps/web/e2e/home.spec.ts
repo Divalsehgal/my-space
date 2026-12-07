@@ -12,7 +12,7 @@ test.describe("home page", () => {
   test("keeps the About me text one tab away from the intro", async ({ page }) => {
     await page.goto("/");
     const about = page.getByRole("tab", { name: "About me" });
-    await expect(page.getByRole("tab", { name: "Home" })).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByRole("tab", { name: "What I do" })).toHaveAttribute("aria-selected", "true");
     await about.click();
     await expect(about).toHaveAttribute("aria-selected", "true");
     await expect(page.getByRole("tabpanel", { name: "About me" })).toBeInViewport();

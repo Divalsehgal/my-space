@@ -1,11 +1,12 @@
 import Image from "next/image";
-import FluidContainer from "@/components/FluidContainer";
-import HeroPager from "./HeroPager";
+import Button from "@dival-sehgal/ui/button";
 import { splitParagraphs } from "@dival-sehgal/utils/string";
 import AskLink from "@/components/Chatbot/AskLink";
+import FluidContainer from "@/components/FluidContainer";
 import SocialLinks, { type SocialItem } from "@/components/SocialLinks";
 import { getT } from "@/i18n/server";
 import { trackAttrs, ANALYTICS_EVENTS } from "@/utils/analytics";
+import HeroPager from "./HeroPager";
 import styles from "./styles.module.scss";
 
 /** Links only; the copy comes from translations. */
@@ -22,67 +23,88 @@ interface HeroProps {
   current?: { role: string; company: string; period: string };
 }
 
-/** Name, one sentence on what the author does, and where to go next. */
+/** Name first, then a switch between what the author does and who they are; Contact is the one primary action. */
 export default function Hero({ data, socials = [], current }: Readonly<HeroProps>) {
   const t = getT();
   const name = t("common.siteName");
   // The first paragraph restates the intro sentence, so About starts at the second.
   const about = splitParagraphs(t("about.body")).slice(1);
-  const trackLink = (id: string, label: string, href: string) =>
+  // "Role building X: the stack" reads as a headline then detail; without a colon it is all lead.
+  const [lead, ...detail] = t("hero.subtitle").split(": ");
+  const track = (id: string, label: string, href: string) =>
     id === "resume"
       ? trackAttrs(ANALYTICS_EVENTS.RESUME_VIEW, { label: "Hero Resume Link" })
       : trackAttrs(ANALYTICS_EVENTS.NAV_CLICK, { label, href, location: "navbar" });
-  const links = [
-    { id: "projects", label: t("hero.ctaProjects"), href: data?.primaryCtaHref ?? "#projects" },
-    { id: "contact", label: t("hero.ctaContact"), href: data?.secondaryCtaHref ?? "#contact" },
-    { id: "resume", label: t("hero.ctaResume"), href: data?.resumeUrl, external: true },
-  ].flatMap(({ href, ...link }) => (href ? [{ ...link, href, track: trackLink(link.id, link.label, href) }] : []));
+  const actions = [
+    { id: "contact", label: t("hero.ctaContact"), href: data?.secondaryCtaHref ?? "#contact", variant: "contained" as const },
+    { id: "projects", label: t("hero.ctaProjects"), href: data?.primaryCtaHref ?? "#projects", variant: "outlined" as const },
+    { id: "resume", label: t("hero.ctaResume"), href: data?.resumeUrl, variant: "outlined" as const },
+  ].flatMap(({ href, ...action }) => (href ? [{ ...action, href }] : []));
 
   return (
     <section id="home" className={styles.hero}>
       <FluidContainer className={styles["hero__inner"]}>
         <div className={styles["hero__copy"]}>
           {current && (
-            <p className={styles["hero__status"]}>
+            <p className={styles["hero__status"]} style={{ "--i": 0 } as React.CSSProperties}>
               <span className={styles["hero__dot"]} aria-hidden="true" />
               {current.role}, {current.company}
               <span className={styles["hero__period"]}>{current.period}</span>
             </p>
           )}
-          <HeroPager labels={[t("nav.home"), t("about.title")]}>
-            <>
-              <h1 className={styles["hero__name"]}>{name}</h1>
-              <p className={styles["hero__summary"]}>{t("hero.subtitle")}</p>
-              <nav className={styles["hero__links"]} aria-label={name}>
-                {links.map(({ id, label, href, external, track }) => (
-                  <a key={id} href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} {...track}>
-                    {label}
-                  </a>
-                ))}
-                <AskLink>{t("hero.ctaAsk")}</AskLink>
-                <SocialLinks socialItems={socials} className={styles["hero__socials"]} />
-              </nav>
-            </>
-            <>
-              {about.map((text) => (
-                <p key={text} className={styles["hero__about"]}>
-                  {text}
+          <h1 className={styles["hero__name"]} style={{ "--i": 1 } as React.CSSProperties}>
+            {name}
+          </h1>
+          <div className={styles["hero__pager"]} style={{ "--i": 2 } as React.CSSProperties}>
+            <HeroPager labels={[t("hero.tabIntro"), t("about.title")]}>
+              <>
+                <p className={styles["hero__summary"]}>
+                  <span className={styles["hero__lead"]}>{lead}</span>
+                  {detail.length > 0 && <>{": "}{detail.join(": ")}</>}
                 </p>
-              ))}
-            </>
-          </HeroPager>
+                <div className={styles["hero__actions"]}>
+                  {actions.map(({ id, label, href, variant }) => (
+                    <Button
+                      key={id}
+                      href={href}
+                      variant={variant}
+                      size="large"
+                      {...(id === "resume" ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      {...track(id, label, href)}
+                    >
+                      {label}
+                    </Button>
+                  ))}
+                </div>
+                <div className={styles["hero__more"]}>
+                  <AskLink>{t("hero.ctaAsk")}</AskLink>
+                  <SocialLinks socialItems={socials} className={styles["hero__socials"]} />
+                </div>
+              </>
+              <>
+                {about.map((text) => (
+                  <p key={text} className={styles["hero__about"]}>
+                    {text}
+                  </p>
+                ))}
+              </>
+            </HeroPager>
+          </div>
         </div>
-        <div className={styles["hero__portrait"]}>
-          <Image
-            src="/me.avif"
-            alt={t("about.photoAlt", { name })}
-            fill
-            // Hidden on phones; a lazy image that is not displayed is never downloaded.
-            loading="lazy"
-            sizes="360px"
-            className={styles["hero__photo"]}
-          />
-        </div>
+        <figure className={styles["hero__portrait"]} style={{ "--i": 3 } as React.CSSProperties}>
+          <div className={styles["hero__frame"]}>
+            <Image
+              src="/me.avif"
+              alt={t("about.photoAlt", { name })}
+              fill
+              // Hidden on phones; a lazy image that is not displayed is never downloaded.
+              loading="lazy"
+              sizes="360px"
+              className={styles["hero__photo"]}
+            />
+          </div>
+          <figcaption className={styles["hero__caption"]}>{t("hero.location")}</figcaption>
+        </figure>
       </FluidContainer>
     </section>
   );
