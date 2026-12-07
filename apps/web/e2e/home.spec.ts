@@ -85,7 +85,14 @@ test.describe("home sections", () => {
 
   test("the portrait is only rendered beside the copy on wide screens", async ({ page, isMobile }) => {
     await page.goto("/");
-    const portrait = page.locator('#home img[src*="me"]');
-    if (isMobile) {await expect(portrait).toBeHidden();} else {await expect(portrait).toBeVisible();}
+    const portrait = page.locator("#home picture img");
+    if (isMobile) {
+      await expect(portrait).toBeHidden();
+      // Phones keep the 1px placeholder: the real portrait is never requested.
+      expect(await portrait.evaluate((img: HTMLImageElement) => img.currentSrc.startsWith("data:"))).toBe(true);
+    } else {
+      await expect(portrait).toBeVisible();
+      await expect.poll(() => portrait.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(1);
+    }
   });
 });

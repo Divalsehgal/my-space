@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import Button from "@dival-sehgal/ui/button";
 import { splitParagraphs } from "@dival-sehgal/utils/string";
 import AskLink from "@/components/Chatbot/AskLink";
@@ -8,6 +8,12 @@ import { getT } from "@/i18n/server";
 import { trackAttrs, ANALYTICS_EVENTS } from "@/utils/analytics";
 import HeroPager from "./HeroPager";
 import styles from "./styles.module.scss";
+
+const PORTRAIT_SIZES = "360px";
+/** Matches the breakpoint where the portrait is shown (see styles.module.scss). */
+const WIDE_SCREEN = "(min-width: 900px)";
+/** What narrow screens fetch instead of the portrait: a transparent 1px GIF. */
+const BLANK = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
 
 /** Links only; the copy comes from translations. */
 export type HeroData = {
@@ -27,6 +33,7 @@ interface HeroProps {
 export default function Hero({ data, socials = [], current }: Readonly<HeroProps>) {
   const t = getT();
   const name = t("common.siteName");
+  const portrait = getImageProps({ src: "/me.avif", alt: t("about.photoAlt", { name }), fill: true, sizes: PORTRAIT_SIZES }).props;
   // The first paragraph restates the intro sentence, so About starts at the second.
   const about = splitParagraphs(t("about.body")).slice(1);
   // "Role building X: the stack" reads as a headline then detail; without a colon it is all lead.
@@ -93,15 +100,19 @@ export default function Hero({ data, socials = [], current }: Readonly<HeroProps
         </div>
         <figure className={styles["hero__portrait"]} style={{ "--i": 3 } as React.CSSProperties}>
           <div className={styles["hero__frame"]}>
-            <Image
-              src="/me.avif"
-              alt={t("about.photoAlt", { name })}
-              fill
-              // Hidden on phones; a lazy image that is not displayed is never downloaded.
-              loading="lazy"
-              sizes="360px"
-              className={styles["hero__photo"]}
-            />
+            {/* A <picture> so only wide screens pick the real source: phones never download the portrait, and wide screens load it eagerly. */}
+            <picture>
+              <source media={WIDE_SCREEN} srcSet={portrait.srcSet} sizes={PORTRAIT_SIZES} />
+              <img
+                src={BLANK}
+                alt={portrait.alt}
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+                className={styles["hero__photo"]}
+                style={portrait.style}
+              />
+            </picture>
           </div>
           <figcaption className={styles["hero__caption"]}>{t("hero.location")}</figcaption>
         </figure>
