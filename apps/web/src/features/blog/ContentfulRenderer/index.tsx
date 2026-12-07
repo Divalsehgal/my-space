@@ -139,7 +139,6 @@ export function renderContentfulRichText(content: ContentfulRichText) {
         // collapses to 0 height; providing an empty spacer paragraph preserves intentional spacing.
         const isEmpty =
           !node.content ||
-          node.content.length === 0 ||
           node.content.every(
             (c) => c.nodeType === "text" && (!c.value || c.value.trim().length === 0),
           );

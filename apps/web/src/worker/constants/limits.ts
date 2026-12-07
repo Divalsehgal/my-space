@@ -15,7 +15,7 @@ export const HISTORY_TURNS_SENT_TO_MODEL = 10;
 
 // ---- Rate limiting (KV fallback; the binding's limit lives in wrangler.json) ----
 export const RATE_LIMIT_MAX = 20;
-export const RATE_LIMIT_WINDOW_SECONDS = SECONDS_PER_MINUTE;
+export { SECONDS_PER_MINUTE as RATE_LIMIT_WINDOW_SECONDS } from "@dival-sehgal/utils/time";
 
 // ---- KV keys ----
 /** {id → content hash} for the vectors currently in the index. */

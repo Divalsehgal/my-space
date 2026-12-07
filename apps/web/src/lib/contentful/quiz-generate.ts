@@ -170,7 +170,7 @@ async function askGemini(prompt: string): Promise<{ questions?: unknown[] }> {
       lastError = error ?? lastError;
       if (skipModel) { break; }
       // Wait before retrying the same model; switch models straight away.
-      if (attempt < ATTEMPTS_PER_MODEL) { await sleep(wait); }
+      if (attempt < ATTEMPTS_PER_MODEL) { await sleep(wait); } // NOSONAR: retries are sequential on purpose
     }
   }
   throw lastError;
@@ -211,6 +211,42 @@ export interface GenerateOptions {
   count: number;
 }
 
+/** The prompt for one excerpt: how many questions to write, and which ones already exist. */
+function excerptPrompt(title: string, chunk: { text: string }, wanted: number, existing: string[]): string {
+  const alreadyAsked = existing.map((text) => "- " + text).join("\n");
+  return [
+    `Blog post: "${title}"`,
+    `Write ${wanted} question(s) about this excerpt from the post.`,
+    existing.length ? `Already existing questions (do not repeat):\n${alreadyAsked}` : "",
+    `Excerpt:\n"""\n${chunk.text}\n"""`,
+  ].filter(Boolean).join("\n\n");
+}
+
+/** Keeps the raw questions that pass the checks and are new; counts the rest as dropped. */
+function acceptNew(rawQuestions: unknown[], chunk: Section, sections: Section[], seen: Set<string>) {
+  const accepted: GeneratedQuestion[] = [];
+  let dropped = 0;
+  for (const raw of rawQuestions) {
+    const question = acceptQuestion(raw, chunk, sections);
+    const key = question && normalize(question.questionText);
+    if (!question || !key || seen.has(key)) { dropped += 1; continue; }
+    seen.add(key);
+    accepted.push(question);
+  }
+  return { accepted, dropped };
+}
+
+/** Round-robin across chunks so the quiz covers the whole post. */
+function pickRoundRobin(perChunk: GeneratedQuestion[][], count: number): GeneratedQuestion[] {
+  const picked: GeneratedQuestion[] = [];
+  for (let round = 0; picked.length < count && perChunk.some((list) => list.length > round); round += 1) {
+    for (const list of perChunk) {
+      if (list[round] && picked.length < count) { picked.push(list[round]); }
+    }
+  }
+  return picked;
+}
+
 /**
  * Generates up to `count` verified questions spread across the post. Returns
  * them with how many raw questions were dropped by the checks.
@@ -226,30 +262,10 @@ export async function generateQuestions({ title, sections, existing, count }: Ge
   for (const chunk of chunks) {
     // Ask for one extra per chunk so the checks below still leave enough.
     const wanted = Math.max(1, Math.round((count * chunk.text.length) / totalChars)) + 1;
-    const prompt = [
-      `Blog post: "${title}"`,
-      `Write ${wanted} question(s) about this excerpt from the post.`,
-      existing.length ? `Already existing questions (do not repeat):\n${existing.map((text) => `- ${text}`).join("\n")}` : "",
-      `Excerpt:\n"""\n${chunk.text}\n"""`,
-    ].filter(Boolean).join("\n\n");
-    const { questions = [] } = await askGemini(prompt);
-    const accepted: GeneratedQuestion[] = [];
-    for (const raw of questions) {
-      const question = acceptQuestion(raw, chunk, sections);
-      const key = question && normalize(question.questionText);
-      if (!question || !key || seen.has(key)) { dropped += 1; continue; }
-      seen.add(key);
-      accepted.push(question);
-    }
-    perChunk.push(accepted);
+    const { questions = [] } = await askGemini(excerptPrompt(title, chunk, wanted, existing)); // NOSONAR: free-tier rate limit
+    const result = acceptNew(questions, chunk, sections, seen);
+    dropped += result.dropped;
+    perChunk.push(result.accepted);
   }
-
-  // Take questions round-robin across chunks so the quiz covers the whole post.
-  const picked: GeneratedQuestion[] = [];
-  for (let round = 0; picked.length < count && perChunk.some((list) => list.length > round); round += 1) {
-    for (const list of perChunk) {
-      if (list[round] && picked.length < count) { picked.push(list[round]); }
-    }
-  }
-  return { questions: picked, dropped };
+  return { questions: pickRoundRobin(perChunk, count), dropped };
 }

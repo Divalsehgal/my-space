@@ -102,7 +102,7 @@ async function fetchWithRetries(url: string, init: RequestInit): Promise<Respons
       continue;
     }
     if (!isRetryable(response) || attempt >= MAX_RETRIES) { return response; }
-    await sleep(retryDelay(response, attempt));
+    await sleep(retryDelay(response, attempt)); // NOSONAR: each attempt depends on the previous one
   }
 }
 

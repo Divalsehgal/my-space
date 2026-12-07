@@ -29,7 +29,10 @@ function readQuestions(json: string): GeneratedQuestion[] {
   }
 }
 
-const importLabel = (count: number) => (count ? `Import ${count} question${count === 1 ? '' : 's'}` : 'Import questions');
+const importLabel = (count: number) => {
+  if (!count) { return 'Import questions'; }
+  return count === 1 ? 'Import 1 question' : `Import ${count} questions`;
+};
 
 /** The quiz entry the app is open on, and how to sign requests as this app. */
 function useQuizEntry() {

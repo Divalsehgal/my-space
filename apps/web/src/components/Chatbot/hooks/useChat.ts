@@ -2,9 +2,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useT } from '@/i18n/client';
 import { CHATBOT_BASE_URL } from '@/lib/config/chatbot';
 import { isContactIntent } from '../ChatPanel/ChatContactForm/contactFlow';
-import { isSource, processStream, type MessageSource, type StreamMessage } from './sseStream';
+import { isSource, processStream, type StreamMessage } from './sseStream';
 
-export type { MessageSource };
+export type { MessageSource } from './sseStream';
 
 export type Message = StreamMessage;
 

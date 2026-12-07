@@ -23,7 +23,7 @@ interface ArchitectureTiersProps {
   nodes: ArchitectureNodeConfig[];
   edges: ArchitectureEdgeConfig[];
   /** Named layers (generated diagrams); otherwise the client/compute/data tiers. */
-  layers?: ArchitectureConfig["layers"];
+  layers?: NonNullable<ArchitectureConfig["layers"]>;
 }
 
 /**

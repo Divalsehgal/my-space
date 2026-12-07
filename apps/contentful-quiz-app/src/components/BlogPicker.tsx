@@ -50,7 +50,7 @@ interface Props {
 }
 
 /** Which blog the quiz is for. Locked once the quiz is linked to a blog. */
-export function BlogPicker({ blogs, error, value, onChange, isDisabled }: Props) {
+export function BlogPicker({ blogs, error, value, onChange, isDisabled }: Readonly<Props>) {
   if (error) { return <Text fontColor="red600">{error}</Text>; }
   const linked = blogs?.find((blog) => blog.isLinked);
   return (

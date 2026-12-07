@@ -14,7 +14,7 @@ interface Props {
 }
 
 /** "Draft questions from the blog" with Gemini; available once a blog is chosen. */
-export function GenerateControls({ blogId, quizId, sign, onGenerated }: Props) {
+export function GenerateControls({ blogId, quizId, sign, onGenerated }: Readonly<Props>) {
   const [count, setCount] = useState(DEFAULT_COUNT);
   const [isGenerating, setIsGenerating] = useState(false);
   const [error, setError] = useState<string | null>(null);

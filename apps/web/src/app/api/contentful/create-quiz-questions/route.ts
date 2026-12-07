@@ -1,6 +1,6 @@
 import { validateQuestions, type QuizQuestion } from "@dival-sehgal/quiz/validate";
 import { HTTP_STATUS } from "@dival-sehgal/utils/http";
-import { APP_STATUS, appPreflight, appReply, readSignedBody } from "@/lib/contentful/app-request";
+import { APP_STATUS, appReply, readSignedBody } from "@/lib/contentful/app-request";
 import {
   BLOG_CONTENT_TYPE,
   QUIZ_CONTENT_TYPE,
@@ -25,7 +25,7 @@ export const maxDuration = 300;
 
 const DEFAULT_LOCALE = process.env.CONTENTFUL_LOCALE || "en-US";
 
-export const OPTIONS = appPreflight;
+export { appPreflight as OPTIONS } from "@/lib/contentful/app-request";
 
 const isNonEmptyString = (value: unknown): value is string => typeof value === "string" && value.trim().length > 0;
 

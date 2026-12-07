@@ -32,7 +32,7 @@ const nodeTypes = {
 };
 
 /** Row heading drawn on the canvas, left of each layer's nodes. */
-function LayerLabel({ data }: { data: { label: string } }) {
+function LayerLabel({ data }: Readonly<{ data: { label: string } }>) {
   return <span className={styles.layer}>{data.label}</span>;
 }
 const LAYER_LABEL_OFFSET = 320;
@@ -48,7 +48,7 @@ interface ArchitectureDiagramProps {
   nodes: ArchitectureNodeConfig[];
   edges: ArchitectureEdgeConfig[];
   /** Named layers, each drawn as a heading left of its row. */
-  layers?: ArchitectureConfig["layers"];
+  layers?: NonNullable<ArchitectureConfig["layers"]>;
 }
 
 export default function ArchitectureDiagram({ nodes, edges, layers }: Readonly<ArchitectureDiagramProps>) {

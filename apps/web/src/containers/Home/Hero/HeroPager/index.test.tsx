@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import HeroPager from "./index";
 
@@ -40,5 +40,23 @@ describe("HeroPager", () => {
     fireEvent.scroll(track);
     expect(screen.getByRole("tab", { name: "About me" })).toHaveAttribute("aria-selected", "true");
     expect(screen.getByRole("tabpanel", { name: "About me" })).not.toHaveAttribute("inert");
+  });
+
+  it("sizes the track to the panel in view and follows it when it reflows", () => {
+    let resize: () => void = () => undefined;
+    const disconnect = jest.fn();
+    class FakeResizeObserver {
+      constructor(callback: () => void) {
+        resize = callback;
+      }
+      observe = jest.fn();
+      disconnect = disconnect;
+    }
+    Object.defineProperty(window, "ResizeObserver", { writable: true, configurable: true, value: FakeResizeObserver });
+    const { track } = setup();
+    const panel = track.firstElementChild as HTMLElement;
+    Object.defineProperty(panel, "scrollHeight", { configurable: true, value: 240 });
+    act(() => resize());
+    expect(track).toHaveStyle({ height: "240px" });
   });
 });

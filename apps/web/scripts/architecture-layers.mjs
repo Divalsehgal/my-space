@@ -114,7 +114,7 @@ function sharedLayer(graph, add, shellModules, owners) {
 }
 
 /** 5. Services: API routes, the Worker and external systems, each only if the code uses it. */
-function serviceLayer(add, { apiRoutes, integrations, wrangler, crons, chatModel, configRevalidate, revalidateRoute }) {
+function serviceLayer(add, { apiRoutes, integrations, wrangler, crons, chatModel, revalidateRoute }) {
   const cronNote = crons.length ? `, re-indexed on a schedule (${crons.join(", ")})` : "";
   const bindings = [integrations.workersAi && "Workers AI", integrations.vectorize && "Vectorize", integrations.kv && "KV"].filter(Boolean);
   const services = [

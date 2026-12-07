@@ -13,7 +13,7 @@ import type { Catalog, ChatSession, Env } from "../types";
 
 /** Everything the Worker keeps in KV: chat sessions, the catalog and the fallback rate-limit counters. */
 
-const sessionCookiePattern = new RegExp(`(?:^|;\\s*)${SESSION_COOKIE}=([^;]+)`);
+const sessionCookiePattern = new RegExp(String.raw`(?:^|;\s*)${SESSION_COOKIE}=([^;]+)`);
 
 /** Session id from the cookie. Only well-formed ids reach KV: a forged cookie such as "catalog:v1" must not read or overwrite other keys. */
 export function readSessionId(req: Request): string | undefined {

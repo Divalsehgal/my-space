@@ -1,7 +1,7 @@
 import { Heading, Note, Paragraph } from '@contentful/f36-components';
 
 /** What the app does, or where to open it instead. */
-export function Intro({ isQuiz }: { isQuiz: boolean }) {
+export function Intro({ isQuiz }: Readonly<{ isQuiz: boolean }>) {
   if (!isQuiz) {
     return <Note variant="warning">Open this app from a <strong>Component - Quiz</strong> entry.</Note>;
   }

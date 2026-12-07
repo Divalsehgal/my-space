@@ -1,5 +1,5 @@
 import { HTTP_STATUS } from "@dival-sehgal/utils/http";
-import { APP_STATUS, appPreflight, appReply, readSignedBody } from "@/lib/contentful/app-request";
+import { APP_STATUS, appReply, readSignedBody } from "@/lib/contentful/app-request";
 import { generateQuestions } from "@/lib/contentful/quiz-generate";
 import { richTextToSections, type RichNode, type Section } from "@/lib/contentful/quiz-sections";
 import {
@@ -26,7 +26,7 @@ const DEFAULT_LOCALE = process.env.CONTENTFUL_LOCALE || "en-US";
 const DEFAULT_COUNT = 6;
 const MAX_COUNT = 10;
 
-export const OPTIONS = appPreflight;
+export { appPreflight as OPTIONS } from "@/lib/contentful/app-request";
 
 type Link = { sys?: { id?: string } };
 type TextNode = { value?: string; content?: TextNode[] };
@@ -60,7 +60,8 @@ async function loadBlog(config: ManagementConfig, blogId: string): Promise<Blog 
     return appReply({ error: "Open a Blog Page entry to generate its quiz." }, HTTP_STATUS.BAD_REQUEST);
   }
   const locale = Object.keys(blog.fields?.title ?? {})[0] || DEFAULT_LOCALE;
-  const title = String(field(blog, "title", locale) || "Untitled blog");
+  const blogTitle = field(blog, "title", locale);
+  const title = typeof blogTitle === "string" && blogTitle ? blogTitle : "Untitled blog";
   const sections = richTextToSections(field(blog, "body", locale) as { content?: RichNode[] } | undefined, title);
   if (!sections.length) {
     return appReply({ error: "This blog has no body text to generate questions from." }, HTTP_STATUS.BAD_REQUEST);

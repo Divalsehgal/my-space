@@ -169,8 +169,7 @@ export function trackEvent(
     win.dataLayer = [];
   }
   // GTM merges dataLayer state across pushes; clear the previous event's params first (same pattern as `ecommerce: null`).
-  win.dataLayer.push({ event_params: null });
-  win.dataLayer.push({ event: action, event_params: params });
+  win.dataLayer.push({ event_params: null }, { event: action, event_params: params });
 
   // Also send directly to GA4 via gtag if present
   if (typeof win.gtag === "function") {

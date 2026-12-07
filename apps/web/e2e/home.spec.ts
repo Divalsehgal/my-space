@@ -4,9 +4,18 @@ test.describe("home page", () => {
   test("renders the hero and core sections", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    for (const id of ["about", "skills", "experience", "projects", "contact"]) {
+    for (const id of ["home", "experience", "projects", "writing", "contact"]) {
       await expect(page.locator(`#${id}`)).toBeAttached();
     }
+  });
+
+  test("keeps the About me text one tab away from the intro", async ({ page }) => {
+    await page.goto("/");
+    const about = page.getByRole("tab", { name: "About me" });
+    await expect(page.getByRole("tab", { name: "Home" })).toHaveAttribute("aria-selected", "true");
+    await about.click();
+    await expect(about).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByRole("tabpanel", { name: "About me" })).toBeInViewport();
   });
 
   test("has no horizontal overflow", async ({ page }) => {
@@ -41,8 +50,8 @@ test.describe("navigation", () => {
   test("desktop nav links scroll to their section", async ({ page, isMobile }) => {
     test.skip(isMobile, "desktop links are collapsed into the menu on mobile");
     await page.goto("/");
-    await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Skills" }).click();
-    await expect(page.locator("#skills")).toBeInViewport({ ratio: 0.2 });
+    await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Experience" }).click();
+    await expect(page.locator("#experience")).toBeInViewport({ ratio: 0.2 });
   });
 
   test("mobile menu opens and closes", async ({ page, isMobile }) => {
@@ -55,15 +64,17 @@ test.describe("navigation", () => {
   });
 });
 
-test.describe("carousels", () => {
-  test("show exactly one slide at a time (inactive slides stay mounted but hidden)", async ({ page }) => {
+test.describe("home sections", () => {
+  test("experience and projects are plain lists with several entries", async ({ page }) => {
     await page.goto("/");
     for (const section of ["#experience", "#projects"]) {
-      const slides = page.locator(`${section} [class*="carousel__item-wrapper"]`);
-      await expect(slides.first()).toBeAttached();
-      expect(await slides.count()).toBeGreaterThan(1);
-      const visible = await slides.evaluateAll((els) => els.filter((el) => getComputedStyle(el).display !== "none").length);
-      expect(visible).toBe(1);
+      expect(await page.locator(`${section} li`).count()).toBeGreaterThan(1);
     }
+  });
+
+  test("the portrait is only rendered beside the copy on wide screens", async ({ page, isMobile }) => {
+    await page.goto("/");
+    const portrait = page.locator('#home img[src*="me"]');
+    if (isMobile) {await expect(portrait).toBeHidden();} else {await expect(portrait).toBeVisible();}
   });
 });

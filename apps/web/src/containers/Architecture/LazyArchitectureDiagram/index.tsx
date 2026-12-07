@@ -15,7 +15,7 @@ const ArchitectureDiagram = dynamic(() => import("../ArchitectureDiagram"), {
 interface LazyArchitectureDiagramProps {
   nodes: ArchitectureNodeConfig[];
   edges: ArchitectureEdgeConfig[];
-  layers?: ArchitectureConfig["layers"];
+  layers?: NonNullable<ArchitectureConfig["layers"]>;
 }
 
 export default function LazyArchitectureDiagram(props: Readonly<LazyArchitectureDiagramProps>) {

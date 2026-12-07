@@ -53,7 +53,6 @@ const embedModel = models.find((model) => /bge|embed/i.test(model));
 const crons = wrangler?.triggers?.crons ?? [];
 
 const portfolioService = read("src/features/portfolio/portfolio.service.ts");
-const configRevalidate = portfolioService.match(/revalidate:\s*(\d+)/)?.[1];
 const revalidateRoute = read("src/app/api/revalidate/route.ts");
 
 const integrations = {
@@ -71,7 +70,7 @@ const integrations = {
 };
 
 // ---- Layered overview (scripts/architecture-layers.mjs) -----------------------
-const { nodes, edges } = buildLayers({ root: ROOT, walk, apiRoutes, integrations, wrangler, crons, chatModel, configRevalidate, revalidateRoute, versions: { next: version("next"), react: version("react") } });
+const { nodes, edges } = buildLayers({ root: ROOT, walk, apiRoutes, integrations, wrangler, crons, chatModel, revalidateRoute, versions: { next: version("next"), react: version("react") } });
 
 const output =
   JSON.stringify({ title: "How this site is built", subtitle: "App shell → pages → feature modules → shared code → services, read from this site's imports on every build.", layers: LAYER_LIST, nodes, edges }, null, 2) + "\n";

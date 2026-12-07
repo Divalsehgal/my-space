@@ -9,7 +9,7 @@ interface Props {
 }
 
 /** One question as the reader will see it, plus where in the post it came from when it was generated. */
-export function QuestionPreview({ question, number, onRemove }: Props) {
+export function QuestionPreview({ question, number, onRemove }: Readonly<Props>) {
   return (
     <Card padding="default">
       <Stack flexDirection="column" alignItems="stretch" spacing="spacingS">

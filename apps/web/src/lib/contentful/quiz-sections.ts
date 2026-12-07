@@ -33,13 +33,15 @@ const inlineText = (nodes: RichNode[] = []): string =>
     })
     .join("");
 
+const listMarker = (nodeType: string | undefined, index: number) => (nodeType === "ordered-list" ? `${index + 1}.` : "-");
+
 function blockText(node: RichNode): string {
   const level = HEADING_LEVEL.exec(node.nodeType)?.[1];
   if (level) { return `${"#".repeat(Number(level))} ${inlineText(node.content)}`; }
   switch (node.nodeType) {
     case "unordered-list":
     case "ordered-list":
-      return (node.content ?? []).map((item, index) => `${node.nodeType === "ordered-list" ? `${index + 1}.` : "-"} ${(item.content ?? []).map(blockText).join(" ")}`).join("\n");
+      return (node.content ?? []).map((item, index) => `${listMarker(node.nodeType, index)} ${(item.content ?? []).map(blockText).join(" ")}`).join("\n");
     case "blockquote":
       return (node.content ?? []).map((child) => `> ${blockText(child)}`).join("\n");
     case "table":
@@ -63,7 +65,8 @@ export function richTextToSections(body: { content?: RichNode[] } | undefined, t
       continue;
     }
     const text = blockText(node).trim();
-    if (text) { sections[sections.length - 1].text += `${text}\n\n`; }
+    const current = sections.at(-1);
+    if (text && current) { current.text += `${text}\n\n`; }
   }
   return sections.map((section) => ({ ...section, text: section.text.trim() })).filter((section) => section.text);
 }
