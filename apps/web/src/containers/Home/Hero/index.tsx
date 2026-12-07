@@ -28,11 +28,15 @@ export default function Hero({ data, socials = [], current }: Readonly<HeroProps
   const name = t("common.siteName");
   // The first paragraph restates the intro sentence, so About starts at the second.
   const about = splitParagraphs(t("about.body")).slice(1);
+  const trackLink = (id: string, label: string, href: string) =>
+    id === "resume"
+      ? trackAttrs(ANALYTICS_EVENTS.RESUME_VIEW, { label: "Hero Resume Link" })
+      : trackAttrs(ANALYTICS_EVENTS.NAV_CLICK, { label, href, location: "navbar" });
   const links = [
     { id: "projects", label: t("hero.ctaProjects"), href: data?.primaryCtaHref ?? "#projects" },
     { id: "contact", label: t("hero.ctaContact"), href: data?.secondaryCtaHref ?? "#contact" },
     { id: "resume", label: t("hero.ctaResume"), href: data?.resumeUrl, external: true },
-  ];
+  ].flatMap(({ href, ...link }) => (href ? [{ ...link, href, track: trackLink(link.id, link.label, href) }] : []));
 
   return (
     <section id="home" className={styles.hero}>
@@ -50,20 +54,11 @@ export default function Hero({ data, socials = [], current }: Readonly<HeroProps
               <h1 className={styles["hero__name"]}>{name}</h1>
               <p className={styles["hero__summary"]}>{t("hero.subtitle")}</p>
               <nav className={styles["hero__links"]} aria-label={name}>
-                {links.map(({ id, label, href, external }) =>
-                  href ? (
-                    <a
-                      key={id}
-                      href={href}
-                      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      {...(id === "resume"
-                        ? trackAttrs(ANALYTICS_EVENTS.RESUME_VIEW, { label: "Hero Resume Link" })
-                        : trackAttrs(ANALYTICS_EVENTS.NAV_CLICK, { label, href, location: "navbar" }))}
-                    >
-                      {label}
-                    </a>
-                  ) : null,
-                )}
+                {links.map(({ id, label, href, external, track }) => (
+                  <a key={id} href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} {...track}>
+                    {label}
+                  </a>
+                ))}
                 <AskLink>{t("hero.ctaAsk")}</AskLink>
                 <SocialLinks socialItems={socials} className={styles["hero__socials"]} />
               </nav>

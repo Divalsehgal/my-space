@@ -13,9 +13,13 @@ export class PortfolioService {
         return PortfolioService.instance;
     }
 
-    /** Async so callers don't change; the data is baked in at build time and validated once per call. */
-    public async getConfig(): Promise<{ config: PortfolioConfig }> {
-        return { config: PortfolioConfigSchema.parse(portfolioData) };
+    /** A promise so callers don't change; the data is baked in at build time and validated once per call. */
+    public getConfig(): Promise<{ config: PortfolioConfig }> {
+        try {
+            return Promise.resolve({ config: PortfolioConfigSchema.parse(portfolioData) });
+        } catch (error) {
+            return Promise.reject(error);
+        }
     }
 }
 
