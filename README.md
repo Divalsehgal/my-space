@@ -9,16 +9,17 @@ not supported by the ESLint toolchain. With nvm installed, run:
 nvm use
 ```
 
-First, run the development server:
+This is a Yarn (Classic, 1.22.22) workspace. Use Yarn, not npm or pnpm: the lockfile is
+`yarn.lock` and `package.json` pins `"packageManager": "yarn@1.22.22"`.
 
 ```bash
-npm run dev
-# or
+yarn install
+```
+
+Then run the development server:
+
+```bash
 yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.

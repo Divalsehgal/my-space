@@ -7,7 +7,7 @@ For the cascade-layer rules, see [css-architecture.md](css-architecture.md).
 
 ## Tokens
 
-Rebuild after you edit a JSON file: `cd packages/design-tokens && npm run build`.
+Rebuild after you edit a JSON file: `yarn workspace @dival-sehgal/design-tokens build`.
 In SCSS, use `$t-…`. In TS, import from `@dival-sehgal/design-tokens/light` or `/dark`.
 
 | Category | Source | Examples | Use for |
@@ -196,7 +196,7 @@ goes to the links and buttons inside, not to the card itself.
 
 ## Guardrails (stylelint)
 
-`npm run lint:style` enforces the following:
+`yarn lint:style` enforces the following:
 
 - No hex colours, and no `rgb()`, `rgba()`, `hsl()` or `hsla()`.
 - Colour, background and border colours must be tokens.
