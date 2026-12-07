@@ -6,6 +6,7 @@ import Contact from "@/containers/Home/Contact";
 import JsonLd from "@/components/JsonLd";
 import { getContentfulPosts, getContentfulPostCovers } from "@/lib/services/contentful";
 import Writing from "@/containers/Home/Writing";
+import Outside from "@/containers/Home/Outside";
 import { SITE_URL, AUTHOR, PERSON_ID, WEBSITE_ID } from "@/lib/config/site";
 import type { Metadata } from "next";
 import { getT } from "@/i18n/server";
@@ -74,6 +75,7 @@ export default async function HomePage() {
       <Experience items={config.experience} />
       <Project items={config.projects} />
       <Writing posts={recentPosts} />
+      <Outside />
       <Contact socialItems={config.socials} />
     </div>
   );

@@ -1,0 +1,11 @@
+@use "variables.scss" as *;
+
+.statement {
+  max-width: 32ch;
+  margin: 0;
+
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  line-height: $t-font-line-height-tight;
+  color: $t-colors-text-primary;
+  letter-spacing: $t-font-letter-spacing-tight-1;
+}
