@@ -10,7 +10,6 @@ jest.mock("@/lib/services/contentful", () => ({ getContentfulPosts: jest.fn(), g
 jest.mock("@/lib/preview", () => ({ isPreviewAllowed: jest.fn() }));
 jest.mock("@/containers/BlogPostPreview", () => jest.requireActual("@/test-utils/server").stub("BlogPostPreview"));
 jest.mock("@/components/LivePreviewProvider", () => jest.requireActual("@/test-utils/server").stub("LivePreviewProvider"));
-jest.mock("@/components/AuthorBio", () => jest.requireActual("@/test-utils/server").stub("AuthorBio"));
 jest.mock("@/components/RelatedPosts", () => jest.requireActual("@/test-utils/server").stub("RelatedPosts"));
 
 const page = (slug = "a b") => BlogPostPreviewPage({ params: Promise.resolve({ slug }) });

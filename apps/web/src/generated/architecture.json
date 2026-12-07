@@ -268,7 +268,7 @@
       },
       "data": {
         "label": "Shared components",
-        "description": "components/ used by more than one module (8): AuthorBio, Breadcrumbs, Chatbot, FluidContainer, JsonLd, RelatedPosts, StatusPage, ViewTransition."
+        "description": "components/ used by more than one module (7): Breadcrumbs, Chatbot, FluidContainer, JsonLd, RelatedPosts, StatusPage, ViewTransition."
       }
     },
     {

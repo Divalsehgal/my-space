@@ -4,7 +4,6 @@ import { getContentfulPostItemBySlug, getContentfulPosts } from "@/lib/services/
 import { isPreviewAllowed } from "@/lib/preview";
 import BlogPostPreview from "@/containers/BlogPostPreview";
 import LivePreviewProvider from "@/components/LivePreviewProvider";
-import AuthorBio from "@/components/AuthorBio";
 import RelatedPosts from "@/components/RelatedPosts";
 import styles from "./styles.module.scss";
 
@@ -52,7 +51,6 @@ export default async function BlogPostPreviewPage({ params }: Props) {
       </div>
       <LivePreviewProvider>
         <BlogPostPreview initialItem={item}>
-          <AuthorBio />
           <RelatedPosts posts={relatedPosts} />
         </BlogPostPreview>
       </LivePreviewProvider>

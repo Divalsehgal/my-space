@@ -21,7 +21,6 @@ export type SiteIndex = {
 
 const SECTIONS: { id: string; labelKey: TranslationKey; href?: string }[] = [
   { id: "home", labelKey: "nav.home" },
-  { id: "about", labelKey: "nav.about" },
   { id: "architecture", labelKey: "nav.architecture", href: "/architecture" },
   { id: "experience", labelKey: "nav.experience" },
   { id: "projects", labelKey: "nav.projects" },

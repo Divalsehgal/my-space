@@ -3,14 +3,15 @@ import ViewTransition from "@/components/ViewTransition";
 import { DEFAULT_LOCALE } from "@/i18n/config";
 import { getT } from "@/i18n/server";
 import type { ContentfulPost } from "@/types";
-import { getRelativeTimeLabel } from "@/utils/date";
+import { formatDate } from "@/utils/date";
 import styles from "./styles.module.scss";
+
+const MONTH_YEAR: Intl.DateTimeFormatOptions = { month: "short", year: "numeric" };
 
 /** One post as a plain row: when, title, summary and a quiet view count. Rendered on the server. */
 export default function BlogRow({ post, views }: Readonly<{ post: ContentfulPost; views?: number | null }>) {
   const t = getT();
-  const isUpdated = Boolean(post.publishedAt && post.publishedAt !== post.date);
-  const when = getRelativeTimeLabel(isUpdated ? post.publishedAt : post.date, isUpdated, t, DEFAULT_LOCALE);
+  const when = formatDate(post.publishedAt || post.date, MONTH_YEAR, DEFAULT_LOCALE);
 
   return (
     <article className={styles.row}>

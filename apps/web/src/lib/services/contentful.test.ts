@@ -117,6 +117,32 @@ describe('contentful service', () => {
         await expect(mod.getContentfulPostTitles()).resolves.toEqual([]);
     });
 
+    it('getContentfulPostCovers maps each slug to its first embedded image', async () => {
+        const { mod, request } = load();
+        const post = (slug: string, ids: string[], assets: Array<{ id: string; url?: string } | null>) => ({
+            slug,
+            body: {
+                json: { content: [{ nodeType: 'paragraph' }, ...ids.map((id) => ({ nodeType: 'embedded-asset-block', data: { target: { sys: { id } } } }))] },
+                links: { assets: { block: assets.map((a) => a && { sys: { id: a.id }, url: a.url }) } },
+            },
+        });
+        request.mockResolvedValueOnce({
+            blogPageCollection: {
+                items: [
+                    post('a', ['x', 'y'], [{ id: 'y', url: '//img/y.png' }, { id: 'x', url: '//img/x.png' }]),
+                    post('b', ['z'], [null, { id: 'z', url: 'https://img/z.png' }]),
+                    post('c', [], []),
+                    post('d', ['q'], [{ id: 'q' }]),
+                    null,
+                    { body: {} },
+                ],
+            },
+        });
+        await expect(mod.getContentfulPostCovers(5)).resolves.toEqual({ a: 'https://img/x.png', b: 'https://img/z.png' });
+        request.mockRejectedValueOnce(new Error('boom'));
+        await expect(mod.getContentfulPostCovers()).resolves.toEqual({});
+    });
+
     it('getContentfulPostBySlug maps the match or returns null', async () => {
         const { mod, request } = load();
         request.mockResolvedValueOnce({ blogPageCollection: { items: [item] } });

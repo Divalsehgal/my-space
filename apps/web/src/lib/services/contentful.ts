@@ -114,6 +114,55 @@ export async function getContentfulPosts(limit = 100, preview = false): Promise<
 }
 
 
+type CoverNode = { nodeType?: string; data?: { target?: { sys?: { id?: string } } } };
+type CoverAsset = { sys: { id: string }; url?: string } | null;
+type CoverItem = {
+  slug?: string;
+  body?: { json?: { content?: CoverNode[] }; links?: { assets?: { block?: CoverAsset[] } } };
+};
+
+const firstEmbeddedAssetId = (item: CoverItem) =>
+  item.body?.json?.content?.find((node) => node.nodeType === 'embedded-asset-block')?.data?.target?.sys?.id;
+
+const assetUrl = (item: CoverItem, id?: string) => item.body?.links?.assets?.block?.find((asset) => asset?.sys.id === id)?.url;
+
+/** Contentful returns protocol-relative asset URLs. */
+const withProtocol = (url: string) => (url.startsWith('//') ? `https:${url}` : url);
+
+/**
+ * Cover images for the newest posts, by slug. BlogPage has no cover field, so
+ * the cover is the first image embedded in the body. Each post's `links.assets`
+ * costs ~1000 of the 11,000 query-complexity cap, so keep `limit` under ~10.
+ */
+export async function getContentfulPostCovers(limit = 3, preview = false): Promise<Record<string, string>> {
+  const query = `
+    query GetBlogPostCovers($limit: Int, $preview: Boolean) {
+      blogPageCollection(limit: $limit, order: [sys_firstPublishedAt_DESC], preview: $preview) {
+        items {
+          slug
+          body {
+            json
+            links { assets { block { sys { id } url } } }
+          }
+        }
+      }
+    }
+  `;
+  try {
+    const data = await fetchContentful<{ blogPageCollection?: { items?: Array<CoverItem | null> } }>(query, { limit, preview }, preview);
+    const covers: Record<string, string> = {};
+    for (const item of data?.blogPageCollection?.items ?? []) {
+      if (!item?.slug) {continue;}
+      const url = assetUrl(item, firstEmbeddedAssetId(item));
+      if (url) {covers[item.slug] = withProtocol(url);}
+    }
+    return covers;
+  } catch (error) {
+    console.error('Error fetching Contentful post covers:', error);
+    return {};
+  }
+}
+
 /**
  * Titles and slugs only, for the command palette / terminal index. Skipping
  * the rich-text body keeps this well under Contentful's query-cost limit.

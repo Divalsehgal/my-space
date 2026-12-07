@@ -2,12 +2,12 @@
 
 .row {
   display: grid;
-  gap: $t-spacing-2 $t-spacing-8;
-  padding-block: $t-spacing-6;
+  gap: $t-spacing-2 $t-spacing-12;
+  padding-block: $t-spacing-8;
   border-top: 1px solid $t-colors-border-default;
 
   @media (width >= 768px) {
-    grid-template-columns: 12rem 1fr;
+    grid-template-columns: 8rem 1fr;
   }
 }
 
@@ -17,6 +17,7 @@
   gap: $t-spacing-1;
 
   margin: 0;
+  padding-top: $t-spacing-1;
 
   font-size: $t-font-size-sm;
   color: $t-colors-text-secondary;
@@ -32,9 +33,9 @@
 }
 
 .title {
-  margin: 0 0 $t-spacing-2;
+  margin: 0 0 $t-spacing-3;
 
-  font-size: $t-font-size-xl;
+  font-size: clamp(1.5rem, 3vw, 2rem);
   font-weight: $t-font-weight-semibold;
   line-height: $t-font-line-height-tight;
   letter-spacing: $t-font-letter-spacing-tight-1;
@@ -52,7 +53,10 @@
 }
 
 .excerpt {
-  max-width: 65ch;
+  max-width: 62ch;
   margin: 0;
+
+  font-size: $t-font-size-lg;
+  line-height: $t-font-line-height-relaxed;
   color: $t-colors-text-secondary;
 }

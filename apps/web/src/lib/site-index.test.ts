@@ -33,7 +33,7 @@ describe('buildSiteIndex', () => {
     });
     expect(index.about.length).toBeGreaterThan(0);
     expect(index.sections.find((s) => s.id === 'architecture')?.href).toBe('/architecture');
-    expect(index.sections.find((s) => s.id === 'about')?.href).toBe('/#about');
+    expect(index.sections.find((s) => s.id === 'about')).toBeUndefined();
   });
 
   it('falls back to the default role with no experience', () => {
