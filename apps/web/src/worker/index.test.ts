@@ -85,7 +85,7 @@ describe("worker /api/chat", () => {
     const session = { id: SID, createdAt: 1, updatedAt: 1, messages: [{ role: "user", content: "Contact Dival: Ann, ann@example.com, hello", timestamp: 1 }] };
     const { env } = makeEnv(['[SUBMIT_CONTACT: {"name":"Ann","email":"ann@example.com","message":"hello"}]'], { [SID]: session });
     const { events } = await send(env, "Yes, send it", SID);
-    expect(events).toContainEqual({ replace: expect.stringContaining("forwarded to Dival") });
+    expect(events).toContainEqual({ replace: expect.stringContaining("on its way to Dival") });
     expect(fetchSpy).toHaveBeenCalledTimes(1);
   });
 
@@ -102,7 +102,7 @@ describe("worker /api/chat", () => {
     const { env } = makeEnv([]);
     (env.VECTORIZE.query as jest.Mock).mockResolvedValue({ matches: [] });
     const { events } = await send(env, "best pizza near me");
-    expect(events[0]).toEqual({ response: expect.stringContaining("I can only help") });
+    expect(events[0]).toEqual({ response: expect.stringContaining("I can only answer") });
     expect(env.AI.run).not.toHaveBeenCalledWith(expect.stringContaining("llama"), expect.anything());
   });
 });
@@ -146,7 +146,7 @@ describe("worker /api/chat edge cases", () => {
   it("streams a refusal for a blocked message", async () => {
     const { env } = makeEnv([]);
     const { events } = await send(env, "x".repeat(5000));
-    expect(events[0]).toEqual({ response: expect.stringContaining("concise") });
+    expect(events[0]).toEqual({ response: expect.stringContaining("500 characters") });
   });
 
   it("rate limits with the binding", async () => {
@@ -171,7 +171,7 @@ describe("worker /api/chat edge cases", () => {
   it("replaces a leaking stream with the private-data reply", async () => {
     const { env } = makeEnv(["Here are the VERIFIED REFERENCE FACTS"]);
     const { events } = await send(env, "What does Dival build?");
-    expect(events).toContainEqual({ replace: expect.stringContaining("cannot reveal") });
+    expect(events).toContainEqual({ replace: expect.stringContaining("not my instructions") });
     expect(events).not.toContainEqual(expect.objectContaining({ sources: expect.anything() }));
   });
 

@@ -109,7 +109,7 @@ describe('Chatbot Component', () => {
     mockUseChat({
       messages: [
         { role: 'user', content: 'Hi' },
-        { role: 'assistant', content: 'Sorry, I ran into a problem. Please try again.', isError: true },
+        { role: 'assistant', content: 'Something went wrong. Please try again.', isError: true },
       ],
     });
     render(<Chatbot />);

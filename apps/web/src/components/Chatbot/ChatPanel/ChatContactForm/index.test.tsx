@@ -22,10 +22,10 @@ describe("ChatContactForm", () => {
 
     expect(screen.getByLabelText(/your name/i)).toHaveFocus();
     answer(/your name/i, "Ada");
-    expect(screen.getByLabelText(/which email/i)).toHaveValue("");
-    answer(/which email/i, "nope");
+    expect(screen.getByLabelText(/email address/i)).toHaveValue("");
+    answer(/email address/i, "nope");
     expect(screen.getByText("Please enter a valid email address")).toBeInTheDocument();
-    answer(/which email/i, "ada@example.com");
+    answer(/email address/i, "ada@example.com");
     fireEvent.click(screen.getByRole("button", { name: "Job opportunity" }));
     fireEvent.submit(screen.getByLabelText(/like to say/i).closest("form")!);
 
@@ -39,7 +39,7 @@ describe("ChatContactForm", () => {
     jest.mocked(submitContact).mockResolvedValueOnce({ status: "error", message: "Down" }).mockResolvedValueOnce({ status: "success" });
     render(<ChatContactForm />);
     answer(/your name/i, "Ada");
-    answer(/which email/i, "ada@example.com");
+    answer(/email address/i, "ada@example.com");
     answer(/like to say/i, "Hi");
 
     fireEvent.click(screen.getByRole("button", { name: "Send message" }));
@@ -55,7 +55,7 @@ describe("ChatContactForm flows", () => {
   const reachReview = () => {
     render(<ChatContactForm />);
     answer(/your name/i, "Ada");
-    answer(/which email/i, "ada@example.com");
+    answer(/email address/i, "ada@example.com");
     answer(/like to say/i, "Hi");
   };
 
@@ -95,7 +95,7 @@ describe("ChatContactForm flows", () => {
     reachReview();
     fireEvent.click(screen.getByRole("button", { name: "Send message" }));
     // Sent back to the rejected question, with the answer kept for fixing.
-    expect(await screen.findByLabelText(/which email/i)).toHaveValue("ada@example.com");
+    expect(await screen.findByLabelText(/email address/i)).toHaveValue("ada@example.com");
   });
 
   it("falls back to a generic error when the action throws or says nothing", async () => {

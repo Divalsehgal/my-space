@@ -54,26 +54,26 @@ describe("postProcessReply", () => {
 
   it("falls back on empty output and blocks leaks", async () => {
     expect(await postProcessReply(req, {} as Env, "", session())).toBe(FALLBACK_REPLY);
-    expect(await postProcessReply(req, {} as Env, "Here are the verified reference facts", session())).toContain("cannot reveal");
+    expect(await postProcessReply(req, {} as Env, "Here are the verified reference facts", session())).toContain("not my instructions");
   });
 
   it("rejects an invalid contact and enforces the per-session limit", async () => {
-    expect(await postProcessReply(req, {} as Env, token("not-an-email"), session())).not.toContain("forwarded");
-    expect(await postProcessReply(req, {} as Env, token(), session(3))).not.toContain("forwarded");
+    expect(await postProcessReply(req, {} as Env, token("not-an-email"), session())).not.toContain("on its way");
+    expect(await postProcessReply(req, {} as Env, token(), session(3))).not.toContain("on its way");
   });
 
   it("forwards to the configured contact URL and counts it", async () => {
     const fetchMock = jest.spyOn(globalThis, "fetch").mockResolvedValue(new Response("{}"));
     const sess = session();
-    expect(await postProcessReply(req, { CONTACT_API_URL: "https://site/api/contact" } as Env, token(), sess)).toContain("forwarded");
+    expect(await postProcessReply(req, { CONTACT_API_URL: "https://site/api/contact" } as Env, token(), sess)).toContain("on its way");
     expect(fetchMock).toHaveBeenCalledWith("https://site/api/contact", expect.anything());
     expect(sess.contactsSent).toBe(1);
   });
 
   it("reports a failed or erroring submission", async () => {
     jest.spyOn(globalThis, "fetch").mockResolvedValueOnce(new Response("", { status: 500 })).mockRejectedValueOnce(new Error("net"));
-    expect(await postProcessReply(req, {} as Env, token(), session())).toContain("could not forward");
-    expect(await postProcessReply(req, {} as Env, token(), session())).toContain("could not forward");
+    expect(await postProcessReply(req, {} as Env, token(), session())).toContain("couldn't send");
+    expect(await postProcessReply(req, {} as Env, token(), session())).toContain("couldn't send");
   });
 });
 

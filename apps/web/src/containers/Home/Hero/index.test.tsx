@@ -10,13 +10,13 @@ describe("Hero Container", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Dival Sehgal");
     expect(screen.getByText("Projects")).toHaveAttribute("href", "#projects");
     expect(screen.getByText("Contact")).toHaveAttribute("href", "#contact");
-    expect(screen.queryByText("View Resume")).not.toBeInTheDocument();
+    expect(screen.queryByText("Resume")).not.toBeInTheDocument();
   });
 
   it("offers the assistant as a link in the row", () => {
     renderWithTracking(<Hero />);
 
-    expect(screen.getByRole("button", { name: "Portfolio Assistant" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Ask the assistant" })).toBeInTheDocument();
   });
 
   it("keeps the About me text one swipe away, without repeating the intro paragraph", () => {
@@ -30,7 +30,7 @@ describe("Hero Container", () => {
     renderWithTracking(<Hero data={{ primaryCtaHref: "/work", resumeUrl: "/cv.pdf" }} />);
 
     expect(screen.getByText("Projects")).toHaveAttribute("href", "/work");
-    expect(screen.getByText("View Resume")).toHaveAttribute("href", "/cv.pdf");
+    expect(screen.getByText("Resume")).toHaveAttribute("href", "/cv.pdf");
   });
 
   it("renders the social links and the portrait", () => {

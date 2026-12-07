@@ -64,7 +64,7 @@ export default function Hero({ data, socials = [], current }: Readonly<HeroProps
                     </a>
                   ) : null,
                 )}
-                <AskLink>{t("chat.assistantName")}</AskLink>
+                <AskLink>{t("hero.ctaAsk")}</AskLink>
                 <SocialLinks socialItems={socials} className={styles["hero__socials"]} />
               </nav>
             </>

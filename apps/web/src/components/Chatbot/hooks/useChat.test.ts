@@ -104,7 +104,7 @@ describe('useChat', () => {
 
     expect(result.current.messages.at(-1)).toEqual({
       role: 'assistant',
-      content: 'Sorry, I ran into a problem. Please try again.',
+      content: 'Something went wrong. Please try again.',
       isError: true,
     });
     consoleError.mockRestore();
@@ -130,7 +130,7 @@ describe('useChat', () => {
     });
     expect(result.current.messages).toEqual([
       { role: 'user', content: 'Hi' },
-      { role: 'assistant', content: 'Sorry, I ran into a problem. Please try again.', isError: true },
+      { role: 'assistant', content: 'Something went wrong. Please try again.', isError: true },
     ]);
 
     await act(async () => {

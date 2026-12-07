@@ -34,7 +34,7 @@ describe("Breadcrumbs Component", () => {
   it("always renders the Home link", () => {
     render(<Breadcrumbs items={[]} />);
 
-    expect(screen.getByRole("navigation", { name: "Breadcrumb" })).toBeInTheDocument();
+    expect(screen.getByRole("navigation", { name: "Breadcrumbs" })).toBeInTheDocument();
 
     const homeLink = screen.getByTestId("link-/");
     expect(homeLink).toBeInTheDocument();

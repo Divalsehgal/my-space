@@ -1,6 +1,6 @@
 # Copy review
 
-A native-English edit of every string the site shows. No installed skill covers this, so it was done by hand with one rule set (below). Nothing here has been applied yet.
+A native-English edit of every string the site shows. No installed skill covers this, so it was done by hand with one rule set (below). The sections 1 and 2 changes were applied; the dead entries in section 4 are still in Contentful.
 
 ## Rules used
 

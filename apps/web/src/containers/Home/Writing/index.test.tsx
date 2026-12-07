@@ -14,6 +14,6 @@ describe("Writing", () => {
     render(<Writing posts={[1, 2, 3, 4, 5, 6].map(post)} />);
     expect(screen.getByRole("link", { name: "Post 1" })).toHaveAttribute("href", "/blogs/p1");
     expect(screen.queryByRole("link", { name: "Post 6" })).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "All Posts" })).toHaveAttribute("href", "/blogs");
+    expect(screen.getByRole("link", { name: "All posts" })).toHaveAttribute("href", "/blogs");
   });
 });

@@ -86,7 +86,7 @@ describe('BlogQuiz Component', () => {
     expect(screen.getAllByText('50%').length).toBeGreaterThan(0);
     expect(screen.getByText('1 / 2')).toBeInTheDocument();
     expect(screen.getByText('Total questions')).toBeInTheDocument();
-    expect(screen.getByText('Mistakes')).toBeInTheDocument();
+    expect(screen.getByText('Incorrect')).toBeInTheDocument();
     expect(screen.getByText('Retake quiz')).toBeInTheDocument();
 
     // Verify explanation callouts appear

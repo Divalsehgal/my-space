@@ -38,7 +38,7 @@ describe("BlogListings container", () => {
     render(<BlogPageContent posts={[]} />);
 
     expect(screen.getByRole("heading", { name: "Blog" })).toBeInTheDocument();
-    expect(screen.getByText(/no posts found/i)).toBeInTheDocument();
+    expect(screen.getByText(/no posts yet/i)).toBeInTheDocument();
   });
 
   it("does not request view counts for blog listings", () => {
