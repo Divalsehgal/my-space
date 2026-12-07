@@ -1,0 +1,43 @@
+@use "variables.scss" as *;
+
+.section {
+  min-height: 0;
+  padding-block: $t-spacing-16;
+}
+
+.split {
+  display: grid;
+  gap: $t-spacing-8;
+  width: 100%;
+
+  @media (width >= 900px) {
+    grid-template-columns: 14rem minmax(0, 1fr);
+    gap: $t-spacing-16;
+    align-items: start;
+  }
+}
+
+.side {
+  display: grid;
+  gap: $t-spacing-4;
+  align-content: start;
+
+  @media (width >= 900px) {
+    position: sticky;
+    top: $t-spacing-24;
+  }
+}
+
+.title {
+  margin: 0;
+
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: $t-font-weight-semibold;
+  line-height: $t-font-line-height-tight;
+  color: $t-colors-text-primary;
+  letter-spacing: $t-font-letter-spacing-tight-1;
+}
+
+.main {
+  min-width: 0;
+}

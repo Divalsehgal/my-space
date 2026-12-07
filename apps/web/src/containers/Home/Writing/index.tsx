@@ -1,8 +1,6 @@
 import Link from "next/link";
-import clsx from "clsx";
 import EntryList from "@/components/EntryList";
-import FluidContainer from "@/components/FluidContainer";
-import SectionHeader from "@/components/SectionHeader";
+import SplitSection from "@/components/SplitSection";
 import { getT } from "@/i18n/server";
 import type { ContentfulPost } from "@/types";
 import { formatDate } from "@/utils/date";
@@ -23,12 +21,11 @@ export default function Writing({ posts }: Readonly<{ posts: readonly Contentful
   }));
 
   return (
-    <FluidContainer as="section" id="writing" className={clsx("section", styles.section)}>
-      <SectionHeader title={t("nav.blogs")} align="left" />
+    <SplitSection id="writing" title={t("nav.blogs")}>
       <EntryList entries={entries} />
       <Link href="/blogs" className={styles.all}>
         {t("blog.allPosts")}
       </Link>
-    </FluidContainer>
+    </SplitSection>
   );
 }

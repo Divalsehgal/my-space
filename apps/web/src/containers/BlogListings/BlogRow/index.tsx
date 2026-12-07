@@ -23,15 +23,13 @@ export default function BlogRow({ post, views }: Readonly<{ post: ContentfulPost
           </span>
         )}
       </p>
-      <div>
-        {/* The title morphs into the post page heading (one name per page). */}
-        <ViewTransition name={`post-title-${post.slug}`} share="morph">
-          <h2 className={styles.title}>
-            <Link href={`/blogs/${post.slug}`}>{post.title}</Link>
-          </h2>
-        </ViewTransition>
-        {post.description && <p className={styles.excerpt}>{post.description}</p>}
-      </div>
+      {/* The title morphs into the post page heading (one name per page). */}
+      <ViewTransition name={`post-title-${post.slug}`} share="morph">
+        <h2 className={styles.title}>
+          <Link href={`/blogs/${post.slug}`}>{post.title}</Link>
+        </h2>
+      </ViewTransition>
+      {post.description && <p className={styles.excerpt}>{post.description}</p>}
     </article>
   );
 }

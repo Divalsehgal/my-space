@@ -1,8 +1,6 @@
-import clsx from "clsx";
 import styles from "./styles.module.scss";
 import { GitHubIcon, InstagramIcon, LinkedInIcon, type IconComponent } from "@dival-sehgal/ui/icons";
-import SectionHeader from "@/components/SectionHeader";
-import FluidContainer from "@/components/FluidContainer";
+import SplitSection from "@/components/SplitSection";
 
 import ContactForm from "./Form";
 import { getT } from "@/i18n/server";
@@ -44,26 +42,17 @@ function SocialLinks({ socialItems }: Readonly<{ socialItems: SocialItem[] }>) {
 export default function Contact({ socialItems }: Readonly<{ socialItems: SocialItem[] }>) {
   const t = getT();
   return (
-    <FluidContainer
-      as="section"
+    <SplitSection
       id="contact"
-      className={clsx(styles.contact, "section")}
+      title={t("contact.title")}
+      aside={
+        <>
+          <p className={styles["contact__intro"]}>{t("contact.intro")}</p>
+          <SocialLinks socialItems={socialItems} />
+        </>
+      }
     >
-      <SectionHeader
-        title={
-          <div className={styles["contact__title-wrapper"]}>
-            {t("contact.title")}
-            <SocialLinks socialItems={socialItems} />
-          </div>
-        }
-        subtitle={
-          t("contact.intro")
-        }
-        align="left"
-      />
-      <div className={styles["contact__container"]} data-reveal>
-        <ContactForm />
-      </div>
-    </FluidContainer>
+      <ContactForm />
+    </SplitSection>
   );
 }

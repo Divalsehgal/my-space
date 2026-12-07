@@ -1,8 +1,5 @@
-import clsx from "clsx";
-import styles from "./styles.module.scss";
-import FluidContainer from "@/components/FluidContainer";
 import EntryList from "@/components/EntryList";
-import SectionHeader from "@/components/SectionHeader";
+import SplitSection from "@/components/SplitSection";
 import { type ExperienceConfig } from "@/features/portfolio";
 import { getT } from "@/i18n/server";
 
@@ -18,9 +15,8 @@ export default function ExperienceSection({ items = [] }: Readonly<{ items?: Exp
     note: job.techStack?.slice(0, NOTE_TECH_COUNT).join(" · "),
   }));
   return (
-    <FluidContainer as="section" id="experience" className={clsx("section", styles.section)}>
-      <SectionHeader title={t("experience.title")} align="left" />
+    <SplitSection id="experience" title={t("experience.title")}>
       <EntryList entries={entries} />
-    </FluidContainer>
+    </SplitSection>
   );
 }

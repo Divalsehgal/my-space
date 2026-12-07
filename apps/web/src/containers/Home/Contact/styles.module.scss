@@ -2,34 +2,15 @@
 @use "mixins" as *;
 
 .contact {
-  &__container {
-    display: flex;
-    flex-direction: column;
-    gap: $t-spacing-10;
-
-    width: 100%;
-    height: 100%;
-  }
-
-
-
-
-
-
-
-
-  &__title-wrapper {
-    display: flex;
-    flex-wrap: wrap;
-    gap: $t-spacing-4;
-    align-items: center;
+  &__intro {
+    margin: 0;
+    color: $t-colors-text-secondary;
   }
 
   &__social-links {
     display: flex;
     gap: $t-spacing-3;
     align-items: center;
-    margin-left: $t-spacing-2;
   }
 
   &__social-link {

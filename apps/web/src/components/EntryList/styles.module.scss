@@ -9,25 +9,30 @@
 
 .row {
   display: grid;
-  gap: $t-spacing-2 $t-spacing-8;
-  padding-block: $t-spacing-5;
+  gap: $t-spacing-2;
+  padding-block: $t-spacing-8;
   border-top: 1px solid $t-colors-border-default;
 
-  @media (width >= 768px) {
-    grid-template-columns: 12rem 1fr;
+  &:first-child {
+    padding-top: 0;
+    border-top: 0;
   }
 }
 
 .meta {
   font-size: $t-font-size-sm;
-  color: $t-colors-text-secondary;
+  font-variant-numeric: tabular-nums;
+  color: $t-colors-primary-default;
 }
 
 .title {
-  margin: 0 0 $t-spacing-2;
-  font-size: $t-font-size-lg;
+  margin: 0;
+
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
   font-weight: $t-font-weight-semibold;
+  line-height: $t-font-line-height-tight;
   color: $t-colors-text-primary;
+  letter-spacing: $t-font-letter-spacing-tight-1;
 
   a {
     color: inherit;
@@ -35,20 +40,29 @@
     text-decoration-color: $t-colors-border-default;
     text-underline-offset: 0.25em;
 
+    transition: text-decoration-color $t-motion-duration-base $t-motion-easing-standard;
+
     &:hover {
-      text-decoration-color: currentcolor;
+      text-decoration-color: $t-colors-primary-default;
     }
   }
 }
 
 .body {
-  max-width: 65ch;
+  max-width: 62ch;
   margin: 0;
+
+  font-size: $t-font-size-base;
+  line-height: $t-font-line-height-relaxed;
   color: $t-colors-text-secondary;
+
+  @media (width >= 768px) {
+    font-size: $t-font-size-lg;
+  }
 }
 
 .note {
-  margin: $t-spacing-2 0 0;
+  margin: 0;
   font-size: $t-font-size-sm;
-  color: $t-colors-text-secondary;
+  color: $t-colors-text-tertiary;
 }

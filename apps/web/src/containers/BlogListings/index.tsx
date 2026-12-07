@@ -1,4 +1,4 @@
-import FluidContainer from "@/components/FluidContainer";
+import SplitSection from "@/components/SplitSection";
 import ScrollToTopOnMount from "@/components/ScrollToTopOnMount";
 import { getT } from "@/i18n/server";
 import type { ContentfulPost } from "@/types";
@@ -24,28 +24,21 @@ export default function BlogPageContent({ posts, initialViewCounts = {} }: Reado
   return (
     <div className={styles.blogs}>
       <ScrollToTopOnMount />
-      <FluidContainer>
-        {posts.length === 0 ? (
-          <div className={styles["blogs-empty-state"]}>
-            <h1 className={styles["blogs__title"]}>{t("blog.emptyTitle")}</h1>
-            <p className={styles["blogs__description"]}>{t("blog.emptyMessage")}</p>
-          </div>
-        ) : (
-          <>
-            <header className={styles["blogs__header"]}>
-              <h1 className={styles["blogs__title"]}>{t("blog.title")}</h1>
-              <p className={styles["blogs__description"]}>{t("blog.description")}</p>
-            </header>
-            <BlogSearch
-              posts={posts.map((post) => ({
-                id: post.id,
-                haystack: searchText(post),
-                card: <BlogRow post={post} views={initialViewCounts[post.slug]} />,
-              }))}
-            />
-          </>
-        )}
-      </FluidContainer>
+      {posts.length === 0 ? (
+        <SplitSection title={t("blog.emptyTitle")} headingLevel="h1" aside={<p className={styles.lede}>{t("blog.emptyMessage")}</p>}>
+          {null}
+        </SplitSection>
+      ) : (
+        <SplitSection title={t("blog.title")} headingLevel="h1" aside={<p className={styles.lede}>{t("blog.description")}</p>}>
+          <BlogSearch
+            posts={posts.map((post) => ({
+              id: post.id,
+              haystack: searchText(post),
+              card: <BlogRow post={post} views={initialViewCounts[post.slug]} />,
+            }))}
+          />
+        </SplitSection>
+      )}
     </div>
   );
 }

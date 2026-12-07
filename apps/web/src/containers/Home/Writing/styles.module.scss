@@ -1,10 +1,7 @@
 @use "variables.scss" as *;
 
-.section {
-  min-height: 0;
-}
-
 .all {
-  align-self: flex-start;
+  display: inline-block;
+  margin-top: $t-spacing-4;
   color: $t-colors-text-primary;
 }
