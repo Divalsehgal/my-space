@@ -46,11 +46,6 @@ export const ANALYTICS_EVENTS = {
   // Engagement
   PAGE_END_REACHED: "page_end_reached",
   BLOG_VIEW: "blog_view",
-
-  // Hero stack game
-  GAME_PROMPT: "game_prompt",
-  GAME_START: "game_start",
-  GAME_OVER: "game_over",
 } as const;
 
 // Derive the union type from the registry values
@@ -71,9 +66,6 @@ export const EVENT_CATEGORY_MAP: Record<AnalyticsEventName, string> = {
   [ANALYTICS_EVENTS.CONTACT_TEMPLATE_SELECT]: "Contact",
   [ANALYTICS_EVENTS.PAGE_END_REACHED]:"Engagement",
   [ANALYTICS_EVENTS.BLOG_VIEW]:       "Blog",
-  [ANALYTICS_EVENTS.GAME_PROMPT]:     "Engagement",
-  [ANALYTICS_EVENTS.GAME_START]:      "Engagement",
-  [ANALYTICS_EVENTS.GAME_OVER]:       "Engagement",
 };
 
 // ---------------------------------------------------------------------------
@@ -91,9 +83,6 @@ export interface AnalyticsEventPayloads {
   [ANALYTICS_EVENTS.CONTACT_TEMPLATE_SELECT]: { template: string };
   [ANALYTICS_EVENTS.PAGE_END_REACHED]:{ label?: string };
   [ANALYTICS_EVENTS.BLOG_VIEW]:       { title: string; slug: string; tags?: string[] };
-  [ANALYTICS_EVENTS.GAME_PROMPT]:     { action: "play" };
-  [ANALYTICS_EVENTS.GAME_START]:      { attempt: number };
-  [ANALYTICS_EVENTS.GAME_OVER]:       { score: number; best: number };
 }
 
 // ---------------------------------------------------------------------------

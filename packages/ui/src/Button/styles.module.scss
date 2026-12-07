@@ -74,9 +74,9 @@
     }
 
     &--outlined {
-      border-color: $t-colors-primary-default;
+      border-color: transparent;
       color: $t-colors-primary-default;
-      background-color: transparent;
+      background-color: $t-colors-surface-brand-subtle;
 
       &:hover:not(:disabled) {
         background-color: $t-colors-surface-brand-subtle;

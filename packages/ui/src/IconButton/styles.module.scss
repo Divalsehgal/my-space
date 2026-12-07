@@ -60,12 +60,12 @@
     &--glass {
       width: $t-spacing-11;
       height: $t-spacing-11;
-      border: 1px solid $t-colors-border-primary;
+      border: 0;
       border-radius: $t-radius-sm;
 
       color: $t-colors-text-primary;
 
-      backdrop-filter: blur($t-blur-md);
+      background-color: $t-colors-surface-neutral-subtle;
 
       transition:
         color $t-motion-duration-slow $t-motion-easing-standard,

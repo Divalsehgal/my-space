@@ -13,6 +13,7 @@
 
   &__list {
     display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: $t-spacing-4;
 
     margin: 0;
@@ -23,8 +24,23 @@
 
   &__item {
     padding: $t-spacing-4;
-    border: 1px solid $t-colors-border-subtle;
+    border: 0;
     border-radius: $t-radius-md;
+    background-color: $t-colors-surface-neutral-subtle;
+  }
+
+  &__cover {
+    position: relative;
+
+    overflow: hidden;
+
+    aspect-ratio: 16 / 9;
+    margin-bottom: $t-spacing-3;
+    border-radius: $t-radius-sm;
+  }
+
+  &__image {
+    object-fit: cover;
   }
 
   &__link {

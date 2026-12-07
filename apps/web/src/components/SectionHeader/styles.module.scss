@@ -29,7 +29,7 @@
     padding: $t-spacing-2 $t-spacing-4;
     border-radius: $t-radius-sm;
 
-    font-weight: $t-font-weight-bold;
+    font-weight: $t-font-weight-semibold;
     color: $t-colors-primary-default;
     text-transform: none;
     letter-spacing: $t-font-letter-spacing-tight-1;
@@ -47,7 +47,7 @@
   &__eyebrow {
     display: block; // Ensure it behaves like a block element
     font-size: $t-font-size-xs;
-    font-weight: $t-font-weight-bold;
+    font-weight: $t-font-weight-semibold;
     color: $t-colors-primary-default;
   }
 
@@ -56,12 +56,11 @@
     margin: 0;
 
     font-family: var(--font-display), $t-font-family-heading;
-    font-size: clamp(3rem, 9vw, 8.5rem);
-    font-weight: $t-font-weight-black;
+    font-size: clamp(2.25rem, 6vw, 4.5rem);
+    font-weight: $t-font-weight-bold;
     line-height: $line-height-poster;
     color: $t-colors-text-primary;
-    text-transform: uppercase;
-    letter-spacing: $letter-spacing-poster;
+    letter-spacing: $t-font-letter-spacing-tight-1;
   }
 
   &__subtitle {

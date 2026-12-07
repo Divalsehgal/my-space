@@ -60,7 +60,7 @@
     },
     "text": {
       "primary": {
-        "value": "#ffa36c"
+        "value": "#f4f5f8"
       },
       "secondary": {
         "value": "#e8eaf0"
@@ -69,7 +69,7 @@
         "value": "#a3a8b5"
       },
       "primary-muted": {
-        "value": "rgba(255, 163, 108, 0.9)"
+        "value": "rgba(244, 245, 248, 0.88)"
       },
       "secondary-muted": {
         "value": "rgba(232, 234, 240, 0.85)"

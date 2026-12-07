@@ -29,23 +29,14 @@ $document-color-scheme-dark: dark;
   font-family: var(--font-body);
 }
 
-// Height of the HomeTopBar — keep in sync with HomeTopBar's own
-// $home-top-bar-height (apps/web/src/components/HomeTopBar/styles.module.scss).
-$home-top-bar-height: 48px;
-
 html {
   scroll-padding-top: $t-spacing-16; // Clears the fixed navbar
   color-scheme: $document-color-scheme-light;
 
 }
 
-// The HomeTopBar scrolls away with the page (it is NOT fixed), so only Hero
-// accounts for it: jumping to #home keeps the bar in view, and navbar + bar +
-// Hero fill exactly one viewport. Resolved server-side via data-has-top-bar.
-.page-scroll[data-has-top-bar="true"] > #home {
-  scroll-margin-top: $home-top-bar-height;
-  min-height: calc(100vh - #{$t-spacing-16} - #{$home-top-bar-height});
-}
+// The HomeTopBar sits at the foot of the first screen (absolute, see its own
+// styles), so the Hero fills the whole screen under the navbar.
 
 [data-theme="dark"] {
   color-scheme: $document-color-scheme-dark;
@@ -74,18 +65,6 @@ html {
     color: var(--t-colors-text-secondary);
 
     background-color: var(--t-colors-background-primary);
-  }
-
-  // Slices the HomeTopBar's height off the top of the content area so
-  // page content clears both the navbar and the top bar without any section
-  // (e.g. Hero) needing to know the bar exists. Resolved server-side via the
-  // data attribute above — see the html:has() rule for why that matters.
-  #main-content {
-    padding-top: 0;
-
-    &:has(> .page-scroll[data-has-top-bar="true"]) {
-      padding-top: $home-top-bar-height;
-    }
   }
 
   /* --- reusable section class for ALL sections --- */

@@ -63,7 +63,7 @@
 
     font-family: var(--font-display), var(--font-body);
     font-size: clamp(2rem, 5vw, 3rem);
-    font-weight: $t-font-weight-bold;
+    font-weight: $t-font-weight-semibold;
     color: $t-colors-text-primary;
     letter-spacing: $t-font-letter-spacing-tight-1;
   }

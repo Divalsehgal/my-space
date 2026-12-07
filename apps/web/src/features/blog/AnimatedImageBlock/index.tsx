@@ -106,7 +106,6 @@ export function AnimatedImageBlock({ asset }: Readonly<AnimatedImageBlockProps>)
 
           {!isLoading && !hasError && (
             <div className={styles.zoomHint} aria-hidden="true">
-              <span>🔍</span>
               <span>{t("image.expandHint")}</span>
             </div>
           )}

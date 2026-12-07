@@ -39,7 +39,7 @@ describe("submitContact", () => {
       form({ name: " Ann ", email: " ann@example.com ", message: " Hello " }),
     );
     expect(submit).toHaveBeenCalledWith({ name: "Ann", email: "ann@example.com", message: "Hello" });
-    expect(result).toEqual({ status: "success", message: "Thanks for reaching out! I'll get back to you soon." });
+    expect(result).toEqual({ status: "success", message: "Thanks for reaching out. I'll get back to you soon." });
   });
 
   it("reports a failure when the service throws", async () => {

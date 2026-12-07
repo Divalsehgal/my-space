@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ContentfulPost } from "@/types";
 import styles from "./styles.module.scss";
@@ -22,6 +23,11 @@ export default function RelatedPosts({ posts }: Readonly<RelatedPostsProps>) {
       <ul className={styles["related-posts__list"]}>
         {posts.map((post) => (
           <li key={post.slug} className={styles["related-posts__item"]}>
+            {post.cover && (
+              <div className={styles["related-posts__cover"]}>
+                <Image src={post.cover} alt="" fill sizes="(max-width: 768px) 100vw, 33vw" unoptimized className={styles["related-posts__image"]} />
+              </div>
+            )}
             <Link href={`/blogs/${post.slug}`} className={styles["related-posts__link"]}>
               {post.title}
             </Link>
