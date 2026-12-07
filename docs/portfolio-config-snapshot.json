@@ -1,0 +1,512 @@
+{
+  "hero": {
+    "resumeUrl": "https://drive.google.com/file/d/17bgwvCVetmL54GPLCeyit2PcfZhOQVap/view?usp=drive_link"
+  },
+  "experience": [
+    {
+      "company": "EPAM Systems \u2014 Clients: Philips Healthcare, Princess Auto",
+      "role": "Senior Software Engineer",
+      "period": "04/2025 - Present",
+      "description": [
+        {
+          "id": "epam-1",
+          "text": "Built healthcare web applications for Philips Healthcare with Next.js and Contentful CMS, orchestrating data from multiple backend services into a unified AWS AppSync GraphQL layer."
+        },
+        {
+          "id": "epam-2",
+          "text": "Built and extended AppSync GraphQL resolvers in Python on AWS Lambda, transforming Contentful content into a federated, strongly-typed GraphQL schema."
+        },
+        {
+          "id": "epam-3",
+          "text": "Led a 3-engineer team on a Contentful CMS migration for Princess Auto (Canadian retail chain), giving marketing independent control of 100% of dynamic site content across listings, showcases, guides, campaigns, and recommendation modules."
+        },
+        {
+          "id": "epam-4",
+          "text": "Standardised AI-assisted development workflows using Copilot, Claude Code, MCP servers, and reusable prompt/skill files, speeding up code generation and design-to-code delivery across Jira/Azure DevOps."
+        },
+        {
+          "id": "epam-5",
+          "text": "Architected a TypeScript monorepo (Turborepo) with shared design tokens and a component library in Storybook, improving consistency and accessibility across applications."
+        },
+        {
+          "id": "epam-6",
+          "text": "Built scheduled Azure Functions that auto-generate XML sitemaps for large-scale product and category inventory, improving SEO crawl efficiency."
+        }
+      ],
+      "techStack": [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "Node.js",
+        "Python",
+        "AWS Lambda",
+        "AWS AppSync",
+        "GraphQL",
+        "Contentful",
+        "Azure Functions",
+        "Turborepo",
+        "Storybook",
+        "MCP / LLM Tooling",
+        "Claude Code",
+        "Playwright"
+      ]
+    },
+    {
+      "company": "Ingenio",
+      "role": "Senior Frontend Engineer",
+      "period": "05/2024 - 04/2025",
+      "description": [
+        {
+          "id": "ingenio-1",
+          "text": "Re-architected the Advisor Dashboard into a real-time analytics platform, using Hotjar data to guide UX changes that drove a 25% increase in engagement."
+        },
+        {
+          "id": "ingenio-2",
+          "text": "Modernized the Advisor Onboarding Flow, migrating from Ember.js to Next.js and integrating Tipalti and Jumio for automated tax and identity compliance."
+        },
+        {
+          "id": "ingenio-3",
+          "text": "Consolidated Feedback, Availability Manager, and Customer Support into one unified experience, using pub/sub and polling for real-time chat availability."
+        },
+        {
+          "id": "ingenio-4",
+          "text": "Integrated a Zendesk chatbot into the support flow, cutting manual response overhead."
+        }
+      ],
+      "techStack": [
+        "Next.js",
+        "React",
+        "Node.js",
+        "RTK Query",
+        "Hotjar",
+        "Zendesk",
+        "Tipalti",
+        "Jumio"
+      ]
+    },
+    {
+      "company": "Landmark Group",
+      "role": "Software Engineer",
+      "period": "10/2021 - 05/2024",
+      "description": [
+        {
+          "id": "landmark-1",
+          "text": "Led the Shukran Delivery Project for Max Fashion and Home Centre, rolling out same-day delivery across multiple store locations and driving a 25% increase in non-GDMS orders."
+        },
+        {
+          "id": "landmark-2",
+          "text": "Built personalised banners in Amplience CMS, segmented by user landing source and behaviour, with Monetate powering variant injection and A/B testing in production without engineering deployments."
+        },
+        {
+          "id": "landmark-3",
+          "text": "Redesigned flash-sales and recommendation-rail UX, driving a 30% increase in engagement across all Landmark brands."
+        },
+        {
+          "id": "landmark-4",
+          "text": "Revamped store-locator and product-listing filters, improving accessibility and discoverability by 20%."
+        },
+        {
+          "id": "landmark-5",
+          "text": "Ran Lighthouse audits to cut page load time and cumulative layout shift, reducing bounce rate by 10%."
+        }
+      ],
+      "techStack": [
+        "Next.js",
+        "React",
+        "Node.js",
+        "Redux Toolkit",
+        "Amplience",
+        "Monetate",
+        "Lighthouse"
+      ]
+    },
+    {
+      "company": "Nineleaps",
+      "role": "Member of Technical Staff 3",
+      "period": "02/2020 - 10/2021",
+      "description": [
+        {
+          "id": "nineleaps-1",
+          "text": "Built a KYC Dashboard for Stanza Living, centralising 10,000\u201350,000 monthly booking requests across multiple apps and integrating the Aadhaar API for real-time identity verification."
+        },
+        {
+          "id": "nineleaps-2",
+          "text": "Built an Ad Campaign Dashboard managing 1,000+ monthly campaigns with performance tracking and workflow automation, cutting manual overhead by ~30%."
+        },
+        {
+          "id": "nineleaps-3",
+          "text": "Architected role-based routing and an atomic component structure for Narayan Edtech's platform, enabling scalable feature development."
+        }
+      ],
+      "techStack": [
+        "React",
+        "JavaScript",
+        "Redux",
+        "REST APIs",
+        "Aadhaar API"
+      ]
+    },
+    {
+      "company": "Nineleaps",
+      "role": "Software Engineering Intern",
+      "period": "07/2019 - 02/2020",
+      "description": [
+        {
+          "id": "nineleaps-intern-1",
+          "text": "Built an internal Shuttle Service app with an admin dashboard for managing client visits, ride-sharing, cab bookings, and seat allocation."
+        }
+      ],
+      "techStack": [
+        "React",
+        "JavaScript",
+        "Redux"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "FE Grind \u2014 Frontend Interview Practice",
+      "description": "A free, frontend interview practice platform with 540+ questions across JavaScript, TypeScript, React, Next.js, CSS, DSA and system design, featuring quizzes that explain every wrong option, coding drills graded by real test suites in a sandboxed Web Worker, and machine-coding rounds with live preview.",
+      "techStack": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "Vitest"
+      ],
+      "link": "https://front-end-grind.vercel.app/",
+      "repo": "https://github.com/Divalsehgal/front-end-questions",
+      "image": "https://front-end-grind.vercel.app/og-image.png"
+    },
+    {
+      "name": "TripDoc \u2014 Travel Template Generator",
+      "description": "A full-stack travel template customisation platform with print-ready A4 PDF exports, dynamic image cropping, and a multi-theme design-token system.",
+      "techStack": [
+        "Next.js",
+        "TypeScript",
+        "Firebase (Auth & Firestore)",
+        "SCSS",
+        "MUI"
+      ],
+      "link": "https://github.com/Divalsehgal/travel-template-generator"
+    },
+    {
+      "name": "GameRoom",
+      "description": "A real-time multiplayer gaming platform with Google OAuth login, Zustand state management, Framer Motion animation, and automated testing.",
+      "techStack": [
+        "Next.js",
+        "TypeScript",
+        "Socket.io",
+        "Express",
+        "Zustand",
+        "Vitest",
+        "Jest"
+      ],
+      "link": "https://mutiplayer-arena-client.onrender.com",
+      "image": "https://images.unsplash.com/photo-1519389950473-47ba0277781c"
+    },
+    {
+      "name": "Excel Clone",
+      "description": "A zero-dependency spreadsheet app with cell editing, formulas (with BFS-based cycle detection), and formatting, built on a performant React architecture.",
+      "techStack": [
+        "React",
+        "JavaScript",
+        "CSS"
+      ],
+      "link": "https://divalsehgal.github.io/excel-plus",
+      "image": "https://images.unsplash.com/photo-1587620962725-abab7fe55159"
+    },
+    {
+      "name": "YT Utility",
+      "description": "A Chrome extension for saving and managing timestamps and hotkey moments, also extracting transcripts from video, using browser APIs and IndexedDB.",
+      "techStack": [
+        "JavaScript",
+        "Chrome API",
+        "CSS"
+      ],
+      "repo": "https://github.com/Divalsehgal/yt-bookmarker",
+      "image": "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7"
+    },
+    {
+      "name": "Booking Clone",
+      "description": "A full-stack hotel booking platform with search, filtering, and management features.",
+      "techStack": [
+        "React",
+        "Node.js",
+        "MongoDB",
+        "Express"
+      ],
+      "image": "https://images.unsplash.com/photo-1566073771259-6a8506099945"
+    }
+  ],
+  "socials": [
+    {
+      "label": "GitHub",
+      "href": "https://github.com/Divalsehgal",
+      "icon": "github"
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://linkedin.com/in/divalsehgal",
+      "icon": "linkedin"
+    },
+    {
+      "label": "Instagram",
+      "href": "https://instagram.com/divalsehgal",
+      "icon": "instagram"
+    }
+  ],
+  "contact": {
+    "email": "sehgaldival@gmail.com"
+  },
+  "skills": {
+    "languages": [
+      {
+        "name": "JavaScript",
+        "level": "Expert"
+      },
+      {
+        "name": "TypeScript",
+        "level": "Expert"
+      },
+      {
+        "name": "Python",
+        "level": "Advanced"
+      }
+    ],
+    "frontend": {
+      "frameworks": [
+        {
+          "name": "React",
+          "level": "Expert"
+        },
+        {
+          "name": "Next.js",
+          "level": "Expert"
+        }
+      ],
+      "libraries": [
+        {
+          "name": "React Query",
+          "level": "Advanced"
+        },
+        {
+          "name": "Redux",
+          "level": "Advanced"
+        },
+        {
+          "name": "Apollo Client",
+          "level": "Advanced"
+        },
+        {
+          "name": "React Hook Form",
+          "level": "Advanced"
+        },
+        {
+          "name": "Zod",
+          "level": "Advanced"
+        }
+      ],
+      "styling": [
+        {
+          "name": "Tailwind CSS",
+          "level": "Advanced"
+        },
+        {
+          "name": "CSS",
+          "level": "Advanced"
+        }
+      ]
+    },
+    "backend": {
+      "runtimeAndFrameworks": [
+        {
+          "name": "Node.js",
+          "level": "Advanced"
+        },
+        {
+          "name": "Python",
+          "level": "Advanced"
+        }
+      ],
+      "apiDevelopment": [
+        {
+          "name": "GraphQL",
+          "level": "Advanced"
+        },
+        {
+          "name": "REST APIs",
+          "level": "Advanced"
+        },
+        {
+          "name": "Serverless APIs",
+          "level": "Advanced"
+        }
+      ]
+    },
+    "aiEngineering": [
+      {
+        "name": "Agentic AI",
+        "level": "Advanced"
+      },
+      {
+        "name": "MCP",
+        "level": "Advanced"
+      },
+      {
+        "name": "RAG",
+        "level": "Advanced"
+      },
+      {
+        "name": "LLM Integrations",
+        "level": "Advanced"
+      }
+    ],
+    "cloud": {
+      "aws": [
+        {
+          "name": "Lambda",
+          "level": "Advanced"
+        },
+        {
+          "name": "AppSync",
+          "level": "Advanced"
+        },
+        {
+          "name": "API Gateway",
+          "level": "Advanced"
+        },
+        {
+          "name": "S3",
+          "level": "Advanced"
+        },
+        {
+          "name": "EC2",
+          "level": "Intermediate"
+        },
+        {
+          "name": "CloudFront",
+          "level": "Intermediate"
+        },
+        {
+          "name": "CloudWatch",
+          "level": "Intermediate"
+        }
+      ]
+    },
+    "data": {
+      "databases": [
+        {
+          "name": "PostgreSQL",
+          "level": "Advanced"
+        },
+        {
+          "name": "MongoDB",
+          "level": "Advanced"
+        }
+      ]
+    },
+    "contentPlatforms": [
+      {
+        "name": "Contentful",
+        "level": "Advanced"
+      },
+      {
+        "name": "Amplience",
+        "level": "Advanced"
+      }
+    ],
+    "qualityAndTesting": {
+      "unitAndIntegration": [
+        {
+          "name": "Jest",
+          "level": "Advanced"
+        },
+        {
+          "name": "Vitest",
+          "level": "Intermediate"
+        }
+      ],
+      "endToEnd": [
+        {
+          "name": "Cypress",
+          "level": "Advanced"
+        },
+        {
+          "name": "Playwright",
+          "level": "Advanced"
+        }
+      ],
+      "performance": [
+        {
+          "name": "Lighthouse",
+          "level": "Advanced"
+        },
+        {
+          "name": "Core Web Vitals",
+          "level": "Advanced"
+        }
+      ]
+    },
+    "analytics": [
+      {
+        "name": "Google Analytics 4",
+        "level": "Advanced"
+      },
+      {
+        "name": "Google Tag Manager",
+        "level": "Advanced"
+      },
+      {
+        "name": "Hotjar",
+        "level": "Intermediate"
+      }
+    ],
+    "experimentation": [
+      {
+        "name": "A/B Testing",
+        "level": "Advanced"
+      },
+      {
+        "name": "Monetate",
+        "level": "Advanced"
+      },
+      {
+        "name": "Personalisation",
+        "level": "Advanced"
+      },
+      {
+        "name": "Feature Flags",
+        "level": "Advanced"
+      }
+    ],
+    "observability": [
+      {
+        "name": "ELK Stack",
+        "level": "Advanced"
+      },
+      {
+        "name": "Kibana",
+        "level": "Advanced"
+      },
+      {
+        "name": "Application Monitoring",
+        "level": "Intermediate"
+      }
+    ],
+    "engineeringTools": [
+      {
+        "name": "Git",
+        "level": "Advanced"
+      },
+      {
+        "name": "Jira",
+        "level": "Advanced"
+      },
+      {
+        "name": "Azure DevOps",
+        "level": "Advanced"
+      }
+    ]
+  }
+}

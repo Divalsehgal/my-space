@@ -1,7 +1,7 @@
 @use "variables.scss" as *;
 
 .hero {
-  padding-block: $t-spacing-16 $t-spacing-8;
+  padding-block: $t-spacing-20 $t-spacing-8;
 
   &__inner {
     display: grid;
@@ -110,24 +110,18 @@
     margin-inline-start: $t-spacing-2;
   }
 
-  // A small round portrait on phones; a large framed one beside the text from tablet up.
+  // Beside the text from tablet up; not shown on phones, where the copy comes first.
   &__portrait {
     position: relative;
-
     overflow: hidden;
-    order: -1;
-
-    width: 96px;
-    height: 96px;
-    border-radius: 50%;
+    display: none;
 
     @media (width >= 900px) {
-      order: 0;
+      display: block;
 
       aspect-ratio: 4 / 5;
       width: 100%;
-      max-width: 440px;
-      height: auto;
+      max-width: 360px;
       margin-inline-start: auto;
       border-radius: $t-radius-lg;
     }

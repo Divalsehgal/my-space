@@ -82,8 +82,9 @@ export default function Hero({ data, socials = [], current }: Readonly<HeroProps
             src="/me.avif"
             alt={t("about.photoAlt", { name })}
             fill
-            preload
-            sizes="(min-width: 900px) 440px, 96px"
+            // Hidden on phones; a lazy image that is not displayed is never downloaded.
+            loading="lazy"
+            sizes="360px"
             className={styles["hero__photo"]}
           />
         </div>
