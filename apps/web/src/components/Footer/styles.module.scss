@@ -121,7 +121,7 @@
   &__links-list {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: $t-spacing-2 $t-spacing-8;
+    gap: $t-spacing-0 $t-spacing-8;
 
     margin: 0;
     padding: 0;
@@ -134,9 +134,15 @@
   }
 
   &__link {
+    display: inline-flex;
+    align-items: center;
+
+    min-height: $t-spacing-11;
+
     font-size: $t-font-size-sm;
     color: $t-colors-text-secondary;
     text-decoration: none;
+
     transition: color $t-motion-duration-base $t-motion-easing-standard;
 
     @include focus-ring;

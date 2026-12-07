@@ -50,11 +50,17 @@
   }
 
   &__period {
+    flex-basis: 100%;
     color: $t-colors-text-tertiary;
 
-    &::before {
-      content: "·";
-      margin-inline-end: $t-spacing-2;
+    // One line with the role from tablet up; its own line on phones.
+    @media (width >= 768px) {
+      flex-basis: auto;
+
+      &::before {
+        content: "·";
+        margin-inline-end: $t-spacing-2;
+      }
     }
   }
 
@@ -83,6 +89,12 @@
     align-items: center;
 
     a {
+      // Tall enough to hit with a thumb.
+      display: inline-flex;
+      align-items: center;
+
+      min-height: $t-spacing-11;
+
       color: $t-colors-text-primary;
       text-decoration: underline;
       text-decoration-color: $t-colors-border-default;

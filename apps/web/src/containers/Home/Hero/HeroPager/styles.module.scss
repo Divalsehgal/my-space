@@ -46,6 +46,9 @@
   overflow-x: auto;
   overscroll-behavior-x: contain;
   display: flex;
+  align-items: flex-start;
+
+  transition: height $t-motion-duration-base $t-motion-easing-standard;
 
   &::-webkit-scrollbar {
     display: none;

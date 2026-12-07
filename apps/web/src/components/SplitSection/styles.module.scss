@@ -2,7 +2,11 @@
 
 .section {
   min-height: 0;
-  padding-block: $t-spacing-16;
+  padding-block: $t-spacing-12;
+
+  @media (width >= 900px) {
+    padding-block: $t-spacing-16;
+  }
 }
 
 .split {

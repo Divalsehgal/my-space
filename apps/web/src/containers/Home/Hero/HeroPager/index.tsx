@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState, type ReactNode } from "react";
+import { useCallback, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import clsx from "clsx";
 import styles from "./styles.module.scss";
 
@@ -19,6 +19,20 @@ interface HeroPagerProps {
 export default function HeroPager({ labels, children }: Readonly<HeroPagerProps>) {
   const track = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
+  const [height, setHeight] = useState<number>();
+
+  // The track is as tall as the panel in view, not the tallest one, so a short
+  // panel doesn't leave a hole under it. Re-measured when the panel's text reflows.
+  useLayoutEffect(() => {
+    const panel = track.current?.children[active];
+    if (!panel) {return;}
+    const measure = () => setHeight(panel.scrollHeight);
+    measure();
+    if (typeof ResizeObserver === "undefined") {return;}
+    const observer = new ResizeObserver(measure);
+    observer.observe(panel);
+    return () => observer.disconnect();
+  }, [active]);
 
   const sync = useCallback(() => {
     const el = track.current;
@@ -50,7 +64,7 @@ export default function HeroPager({ labels, children }: Readonly<HeroPagerProps>
           </button>
         ))}
       </div>
-      <div ref={track} className={styles.track} onScroll={sync}>
+      <div ref={track} className={styles.track} style={{ height }} onScroll={sync}>
         {children.map((panel, index) => (
           <div
             key={labels[index]}

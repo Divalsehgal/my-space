@@ -1,7 +1,11 @@
 @use "variables.scss" as *;
 
 .all {
-  display: inline-block;
-  margin-top: $t-spacing-4;
+  display: inline-flex;
+  align-items: center;
+
+  min-height: $t-spacing-11;
+  margin-top: $t-spacing-2;
+
   color: $t-colors-text-primary;
 }
