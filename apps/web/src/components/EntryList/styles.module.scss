@@ -1,0 +1,54 @@
+@use "variables.scss" as *;
+
+.list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  gap: $t-spacing-2 $t-spacing-8;
+  padding-block: $t-spacing-5;
+  border-top: 1px solid $t-colors-border-default;
+
+  @media (width >= 768px) {
+    grid-template-columns: 12rem 1fr;
+  }
+}
+
+.meta {
+  font-size: $t-font-size-sm;
+  color: $t-colors-text-secondary;
+}
+
+.title {
+  margin: 0 0 $t-spacing-2;
+  font-size: $t-font-size-lg;
+  font-weight: $t-font-weight-semibold;
+  color: $t-colors-text-primary;
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: $t-colors-border-default;
+    text-underline-offset: 0.25em;
+
+    &:hover {
+      text-decoration-color: currentcolor;
+    }
+  }
+}
+
+.body {
+  max-width: 65ch;
+  margin: 0;
+  color: $t-colors-text-secondary;
+}
+
+.note {
+  margin: $t-spacing-2 0 0;
+  font-size: $t-font-size-sm;
+  color: $t-colors-text-secondary;
+}

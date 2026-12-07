@@ -10,7 +10,7 @@ import ChatMessage from "./ChatMessage";
 import TypingIndicator from "./TypingIndicator";
 import styles from "./styles.module.scss";
 
-/** Pop-in for the chat window: a slight rise and scale from the launcher. */
+/** Pop-in for the chat window: a slight rise and scale from the corner. */
 const WINDOW_MOTION = {
   initial: { opacity: 0, scale: 0.95, y: 20 },
   animate: { opacity: 1, scale: 1, y: 0 },
@@ -25,12 +25,13 @@ const WINDOW_MOTION = {
  */
 interface ChatPanelProps {
   open: boolean;
-  /** A question handed over by the terminal / palette, sent once. */
+  onClose: () => void;
+  /** A question handed over by a page link, sent once. */
   pendingMessage?: string | null;
   onPendingSent?: () => void;
 }
 
-export default function ChatPanel({ open, pendingMessage, onPendingSent }: Readonly<ChatPanelProps>) {
+export default function ChatPanel({ open, onClose, pendingMessage, onPendingSent }: Readonly<ChatPanelProps>) {
   const { messages, isTyping, sendMessage, retryLastMessage, clearHistory, showOptions } = useChat();
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -59,6 +60,7 @@ export default function ChatPanel({ open, pendingMessage, onPendingSent }: Reado
             canClear={messages.length > 0}
             onClear={clearHistory}
             onShowOptions={showOptions}
+            onClose={onClose}
           />
 
           <div ref={scrollRef} className={styles["chat-panel__messages"]} role="log" aria-live="polite" aria-relevant="additions text">

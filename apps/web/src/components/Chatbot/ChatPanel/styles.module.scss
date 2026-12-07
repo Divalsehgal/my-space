@@ -4,7 +4,7 @@
 .chat-panel {
   position: absolute;
   right: 0;
-  bottom: $t-spacing-20;
+  bottom: 0;
 
   overflow: hidden;
   overscroll-behavior: contain; // header/composer wheel must not chain to the page

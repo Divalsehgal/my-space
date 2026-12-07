@@ -18,32 +18,3 @@
     bottom: calc($t-spacing-4 + env(safe-area-inset-bottom, 0px));
   }
 }
-
-.chatbot__toggle {
-  cursor: pointer;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: $t-spacing-14;
-  height: $t-spacing-14;
-  border: none;
-  border-radius: 50%;
-
-  color: $t-colors-button-primary-text;
-
-  background-color: $t-colors-primary-default;
-
-  transition: transform $t-motion-duration-base $t-motion-easing-standard, background-color $t-motion-duration-base;
-
-  @include focus-ring;
-
-  &:hover {
-    background-color: $t-colors-primary-active;
-  }
-
-  &:active {
-    transform: scale(0.95);
-  }
-}

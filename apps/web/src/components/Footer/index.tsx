@@ -67,6 +67,11 @@ export default function Footer({ brand, socialItems = [], email }: FooterProps) 
                                     </Link>
                                 </li>
                             ))}
+                            <li>
+                                <Link href="/architecture" className={styles["footer__link"]}>
+                                    {t("nav.architecture")}
+                                </Link>
+                            </li>
                         </ul>
                     </div>
 

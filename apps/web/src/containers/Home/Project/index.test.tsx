@@ -2,40 +2,26 @@ import { render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import ProjectSection from "./index";
 
-// Mock Carousel
-jest.mock("@/components/Carousel", () => {
-  return function MockCarousel({ slides }: { slides: React.ReactNode[] }) {
-    return <div data-testid="carousel-mock">{slides}</div>;
-  };
-});
-
-// Mock ProjectCard
-jest.mock("@/components/ProjectCard", () => {
-  return function MockProjectCard({ project }: unknown) {
-    return <div data-testid={`proj-card-${project.id}`}>{project.name}</div>;
-  };
-});
-
 describe("ProjectSection Container", () => {
-  afterEach(() => {
-    jest.clearAllMocks();
-  });
-
-  it("renders empty carousel when there is no project data", () => {
+  it("renders just the heading when there is no project data", () => {
     render(<ProjectSection />);
     expect(screen.getByText("Projects")).toBeInTheDocument();
-    expect(screen.getByTestId("carousel-mock")).toBeEmptyDOMElement();
+    expect(screen.queryAllByRole("listitem")).toHaveLength(0);
   });
 
-  it("renders project items in the carousel", () => {
-    const mockItems = [
-      { id: "p-1", name: "AI Agent", description: "AI stuff" },
-      { id: "p-2", name: "Web App", description: "Web stuff" },
-    ];
-
-    render(<ProjectSection items={mockItems} />);
-    expect(screen.getByText("Projects")).toBeInTheDocument();
-    expect(screen.getByTestId("proj-card-p-1")).toHaveTextContent("AI Agent");
-    expect(screen.getByTestId("proj-card-p-2")).toHaveTextContent("Web App");
+  it("links a project to its live site, falling back to the repo", () => {
+    render(
+      <ProjectSection
+        items={[
+          { name: "AI Agent", description: "AI stuff", link: "https://agent.dev", repo: "https://github.com/x/agent" },
+          { name: "Web App", description: "Web stuff", repo: "https://github.com/x/web" },
+          { name: "Private", description: "No links" },
+        ]}
+      />,
+    );
+    expect(screen.getByRole("link", { name: "AI Agent" })).toHaveAttribute("href", "https://agent.dev");
+    expect(screen.getByRole("link", { name: "Web App" })).toHaveAttribute("href", "https://github.com/x/web");
+    expect(screen.queryByRole("link", { name: "Private" })).not.toBeInTheDocument();
+    expect(screen.getByText("Private")).toBeInTheDocument();
   });
 });

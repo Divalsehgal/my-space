@@ -116,8 +116,8 @@ describe("Contact Container", () => {
 
   it("renders the translated title and intro", async () => {
     render(await Contact({ socialItems: [] }));
-    expect(screen.getByText("Get in Touch")).toBeInTheDocument();
-    expect(screen.getByText(/Feel free to reach out/i)).toBeInTheDocument();
+    expect(screen.getByText(/get in touch/i)).toBeInTheDocument();
+    expect(screen.getByText(/Have a project in mind/i)).toBeInTheDocument();
   });
 
   it("shows sending state when form is pending", async () => {

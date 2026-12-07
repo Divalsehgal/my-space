@@ -8,10 +8,11 @@ type ChatHeaderProps = {
   readonly canClear: boolean;
   readonly onClear: () => void;
   readonly onShowOptions: () => void;
+  readonly onClose: () => void;
 };
 
 /** Assistant name, online status, "back to options" and "new chat" buttons. */
-export default function ChatHeader({ canClear, onClear, onShowOptions }: ChatHeaderProps) {
+export default function ChatHeader({ canClear, onClear, onShowOptions, onClose }: ChatHeaderProps) {
   const t = useT();
   return (
     <div className={styles["chat-header"]}>
@@ -52,6 +53,11 @@ export default function ChatHeader({ canClear, onClear, onShowOptions }: ChatHea
             </svg>
           </IconButton>
         )}
+        <IconButton size="small" onClick={onClose} className={styles["chat-header__clear"]} aria-label={t("toast.close")}>
+          <svg className={styles["chat-header__clear-icon"]} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <path d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </IconButton>
       </div>
     </div>
   );

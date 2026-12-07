@@ -1,22 +1,18 @@
 import Hero from "@/containers/Home/Hero";
-import Skills from "@/containers/Home/Skills";
 import Experience from "@/containers/Home/Experience";
 import Project from "@/containers/Home/Project";
 import { flattenSkillNames, portfolioService } from "@/features/portfolio";
-import ArchitectureWidget from "@/components/ArchitectureWidget";
-import SocialDock from "@/components/SocialDock";
 import Contact from "@/containers/Home/Contact";
 import JsonLd from "@/components/JsonLd";
-import ScrollReveals from "@/components/ScrollReveals";
-import HomeTopBar from "@/components/HomeTopBar";
-import { getContentfulPosts } from "@/lib/services/contentful";
-import FluidContainer from "@/components/FluidContainer";
-import RelatedPosts from "@/components/RelatedPosts";
-import { getRelativeTimeLabel } from "@/utils/date";
+import { getContentfulPosts, getContentfulPostCovers } from "@/lib/services/contentful";
+import Writing from "@/containers/Home/Writing";
 import { SITE_URL, AUTHOR, PERSON_ID, WEBSITE_ID } from "@/lib/config/site";
 import type { Metadata } from "next";
 import { getT } from "@/i18n/server";
 import { splitParagraphs } from "@dival-sehgal/utils/string";
+
+/** Covers are only fetched for the newest posts shown on the home page. */
+const RECENT_COVER_COUNT = 8;
 
 export const metadata: Metadata = {
   alternates: {
@@ -27,8 +23,8 @@ export const metadata: Metadata = {
 export default async function HomePage() {
   const { config } = await portfolioService.getConfig();
   // Newest first; linking every post here passes homepage authority to all of them.
-  const recentPosts = await getContentfulPosts();
-  const latestPost = recentPosts[0];
+  const [allPosts, covers] = await Promise.all([getContentfulPosts(), getContentfulPostCovers(RECENT_COVER_COUNT)]);
+  const recentPosts = allPosts.map((post) => ({ ...post, cover: covers[post.slug] ?? post.cover }));
   const currentJob = config.experience[0];
   // One linked graph (WebSite -> ProfilePage -> Person) so answer engines can
   // resolve "who is this" to a single entity; blog posts point at the same @id.
@@ -67,44 +63,18 @@ export default async function HomePage() {
     ],
   };
 
-  const currentRole = config.experience[0]
-    ? { role: config.experience[0].role, company: config.experience[0].company }
-    : undefined
-
   return (
-    <div className="page-scroll" data-has-top-bar={latestPost ? "true" : undefined}>
+    <div className="page-scroll">
       <JsonLd data={jsonLd} />
-      <ScrollReveals />
-      {latestPost && (
-        <HomeTopBar
-          latestPost={{
-            slug: latestPost.slug,
-            title: latestPost.title,
-            relativeLabel: getRelativeTimeLabel(latestPost.date),
-          }}
-        />
-      )}
       <Hero
         data={config.hero}
-        highlights={{
-          // The top bar already announces the latest post whenever there is one,
-          // so the deck shows its "browse the blog" card instead of repeating it.
-          currentRole: currentRole,
-          skills: flattenSkillNames(config.skills),
-        }}
         socials={config.socials}
+        current={currentJob && { role: currentJob.role, company: currentJob.company.split(" — ")[0], period: currentJob.period }}
       />
-      <Skills categories={config.skills} />
       <Experience items={config.experience} />
       <Project items={config.projects} />
-      {recentPosts.length > 0 && (
-        <FluidContainer as="section" id="writing" className="section">
-          <RelatedPosts posts={recentPosts} />
-        </FluidContainer>
-      )}
+      <Writing posts={recentPosts} />
       <Contact socialItems={config.socials} />
-      <ArchitectureWidget />
-      <SocialDock socialItems={config.socials} />
     </div>
   );
 }

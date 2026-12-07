@@ -30,7 +30,7 @@ describe("ChatContactForm", () => {
     fireEvent.submit(screen.getByLabelText(/like to say/i).closest("form")!);
 
     fireEvent.click(screen.getByRole("button", { name: "Send message" }));
-    await waitFor(() => expect(screen.getByText("Thanks for reaching out! I'll get back to you soon.")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText("Thanks for reaching out. I'll get back to you soon.")).toBeInTheDocument());
     const formData = jest.mocked(submitContact).mock.calls[0][1];
     expect(Object.fromEntries(formData)).toEqual({ name: "Ada", email: "ada@example.com", message: expect.stringContaining("job opportunity") });
   });

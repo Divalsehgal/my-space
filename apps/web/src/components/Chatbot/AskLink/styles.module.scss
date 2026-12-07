@@ -1,0 +1,21 @@
+@use "variables.scss" as *;
+
+// Looks like the neighbouring text links.
+.link {
+  cursor: pointer;
+
+  padding: 0;
+  border: 0;
+
+  font: inherit;
+  color: $t-colors-text-primary;
+  text-decoration: underline;
+  text-decoration-color: $t-colors-border-default;
+  text-underline-offset: 0.25em;
+
+  background: none;
+
+  &:hover {
+    text-decoration-color: currentcolor;
+  }
+}
