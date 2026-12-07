@@ -1,0 +1,66 @@
+@use "variables.scss" as *;
+@use "mixins" as *;
+
+.pager {
+  display: grid;
+  gap: $t-spacing-6;
+  min-width: 0;
+}
+
+.tabs {
+  display: flex;
+  gap: $t-spacing-6;
+  border-bottom: 1px solid $t-colors-border-default;
+}
+
+.tab {
+  cursor: pointer;
+
+  margin-bottom: $hairline-offset;
+  padding: $t-spacing-2 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+
+  font: inherit;
+  font-size: $t-font-size-sm;
+  color: $t-colors-text-secondary;
+
+  background: none;
+
+  transition: color $t-motion-duration-base $t-motion-easing-standard, border-color $t-motion-duration-base $t-motion-easing-standard;
+
+  &:hover {
+    color: $t-colors-text-primary;
+  }
+
+  &--active {
+    border-bottom-color: $t-colors-primary-default;
+    color: $t-colors-text-primary;
+  }
+}
+
+.track {
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  display: flex;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.panel {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+
+  display: grid;
+  flex: 0 0 100%;
+  gap: $t-spacing-6;
+  align-content: start;
+  justify-items: start;
+
+  min-width: 0;
+}

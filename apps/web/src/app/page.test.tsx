@@ -12,7 +12,6 @@ jest.mock("@/containers/Home/Experience", () => jest.requireActual("@/test-utils
 jest.mock("@/containers/Home/Project", () => jest.requireActual("@/test-utils/server").stub("Project"));
 jest.mock("@/containers/Home/Contact", () => jest.requireActual("@/test-utils/server").stub("Contact"));
 jest.mock("@/components/JsonLd", () => jest.requireActual("@/test-utils/server").stub("JsonLd"));
-jest.mock("@/containers/Home/Outside", () => jest.requireActual("@/test-utils/server").stub("Outside"));
 jest.mock("@/containers/Home/Writing", () => jest.requireActual("@/test-utils/server").stub("Writing"));
 
 const mockConfig = (raw: object) =>

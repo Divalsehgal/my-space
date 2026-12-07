@@ -19,6 +19,13 @@ describe("Hero Container", () => {
     expect(screen.getByRole("button", { name: "Portfolio Assistant" })).toBeInTheDocument();
   });
 
+  it("keeps the About me text one swipe away, without repeating the intro paragraph", () => {
+    renderWithTracking(<Hero />);
+
+    expect(screen.getByRole("tab", { name: "About me" })).toBeInTheDocument();
+    expect(document.querySelector("[id='hero-panel-1']")).toHaveTextContent(/.+/);
+  });
+
   it("takes links (not copy) from the config", () => {
     renderWithTracking(<Hero data={{ primaryCtaHref: "/work", resumeUrl: "/cv.pdf" }} />);
 

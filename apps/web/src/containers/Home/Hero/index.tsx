@@ -1,5 +1,7 @@
 import Image from "next/image";
 import FluidContainer from "@/components/FluidContainer";
+import HeroPager from "./HeroPager";
+import { splitParagraphs } from "@dival-sehgal/utils/string";
 import AskLink from "@/components/Chatbot/AskLink";
 import SocialLinks, { type SocialItem } from "@/components/SocialLinks";
 import { getT } from "@/i18n/server";
@@ -24,6 +26,8 @@ interface HeroProps {
 export default function Hero({ data, socials = [], current }: Readonly<HeroProps>) {
   const t = getT();
   const name = t("common.siteName");
+  // The first paragraph restates the intro sentence, so About starts at the second.
+  const about = splitParagraphs(t("about.body")).slice(1);
   const links = [
     { id: "projects", label: t("hero.ctaProjects"), href: data?.primaryCtaHref ?? "#projects" },
     { id: "contact", label: t("hero.ctaContact"), href: data?.secondaryCtaHref ?? "#contact" },
@@ -41,26 +45,37 @@ export default function Hero({ data, socials = [], current }: Readonly<HeroProps
               <span className={styles["hero__period"]}>{current.period}</span>
             </p>
           )}
-          <h1 className={styles["hero__name"]}>{name}</h1>
-          <p className={styles["hero__summary"]}>{t("hero.subtitle")}</p>
-          <nav className={styles["hero__links"]} aria-label={name}>
-            {links.map(({ id, label, href, external }) =>
-              href ? (
-                <a
-                  key={id}
-                  href={href}
-                  {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  {...(id === "resume"
-                    ? trackAttrs(ANALYTICS_EVENTS.RESUME_VIEW, { label: "Hero Resume Link" })
-                    : trackAttrs(ANALYTICS_EVENTS.NAV_CLICK, { label, href, location: "navbar" }))}
-                >
-                  {label}
-                </a>
-              ) : null,
-            )}
-            <AskLink>{t("chat.assistantName")}</AskLink>
-            <SocialLinks socialItems={socials} className={styles["hero__socials"]} />
-          </nav>
+          <HeroPager labels={[t("nav.home"), t("about.title")]}>
+            <>
+              <h1 className={styles["hero__name"]}>{name}</h1>
+              <p className={styles["hero__summary"]}>{t("hero.subtitle")}</p>
+              <nav className={styles["hero__links"]} aria-label={name}>
+                {links.map(({ id, label, href, external }) =>
+                  href ? (
+                    <a
+                      key={id}
+                      href={href}
+                      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      {...(id === "resume"
+                        ? trackAttrs(ANALYTICS_EVENTS.RESUME_VIEW, { label: "Hero Resume Link" })
+                        : trackAttrs(ANALYTICS_EVENTS.NAV_CLICK, { label, href, location: "navbar" }))}
+                    >
+                      {label}
+                    </a>
+                  ) : null,
+                )}
+                <AskLink>{t("chat.assistantName")}</AskLink>
+                <SocialLinks socialItems={socials} className={styles["hero__socials"]} />
+              </nav>
+            </>
+            <>
+              {about.map((text) => (
+                <p key={text} className={styles["hero__about"]}>
+                  {text}
+                </p>
+              ))}
+            </>
+          </HeroPager>
         </div>
         <div className={styles["hero__portrait"]}>
           <Image

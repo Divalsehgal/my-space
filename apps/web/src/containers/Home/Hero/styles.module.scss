@@ -40,6 +40,15 @@
     background-color: $t-colors-primary-default;
   }
 
+  &__about {
+    max-width: 52ch;
+    margin: 0;
+
+    font-size: $t-font-size-base;
+    line-height: $t-font-line-height-relaxed;
+    color: $t-colors-text-secondary;
+  }
+
   &__period {
     color: $t-colors-text-tertiary;
 
