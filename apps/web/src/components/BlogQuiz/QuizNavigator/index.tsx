@@ -28,7 +28,6 @@ export default function QuizNavigator({
     <div className={styles.navigatorStrip} aria-label={t("quiz.progress")}>
       <div className={styles.navHeader}>
         <div className={styles.navLabel}>
-          <span>📋</span>
           <span>{t("quiz.progress")}</span>
         </div>
         <span className={styles.navCount}>

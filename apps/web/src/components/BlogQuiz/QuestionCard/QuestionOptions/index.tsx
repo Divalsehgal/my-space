@@ -107,7 +107,7 @@ export default function QuestionOptions({
           }`}
         >
           <div className={styles.explanationTitle}>
-            <span>{isCorrect ? '✓' : '💡'}</span>
+            {isCorrect && <span>{"✓"}</span>}
             <span>
               {t(isCorrect ? "quiz.wellDone" : "quiz.explanation")}
             </span>

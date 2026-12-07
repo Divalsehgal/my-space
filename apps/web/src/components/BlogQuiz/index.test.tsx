@@ -77,7 +77,7 @@ describe('BlogQuiz Component', () => {
 
     // Submit button should be enabled
     const submitBtn = screen.getByRole('button', {
-      name: /see your learning score/i,
+      name: /see your score/i,
     });
     expect(submitBtn).not.toBeDisabled();
     fireEvent.click(submitBtn);
@@ -85,7 +85,7 @@ describe('BlogQuiz Component', () => {
     // Verify Learning Score Dashboard is shown
     expect(screen.getAllByText('50%').length).toBeGreaterThan(0);
     expect(screen.getByText('1 / 2')).toBeInTheDocument();
-    expect(screen.getByText('Total Questions')).toBeInTheDocument();
+    expect(screen.getByText('Total questions')).toBeInTheDocument();
     expect(screen.getByText('Mistakes')).toBeInTheDocument();
     expect(screen.getByText('Retake quiz')).toBeInTheDocument();
 
@@ -123,7 +123,7 @@ describe('BlogQuiz Component', () => {
     fireEvent.click(screen.getByText('Zero bundle size on client'));
     fireEvent.click(screen.getByRole('button', { name: /02.*memoizing values/i }));
     fireEvent.click(screen.getByText('useCallback'));
-    fireEvent.click(screen.getByRole('button', { name: /see your learning score/i }));
+    fireEvent.click(screen.getByRole('button', { name: /see your score/i }));
 
     // Collapse both questions, then "review" opens them all again.
     fireEvent.click(screen.getByRole('button', { name: /01.*server components/i }));

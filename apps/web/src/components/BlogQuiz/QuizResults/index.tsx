@@ -116,7 +116,6 @@ export default function QuizResults({
           className={styles.reviewAllBtn}
           onClick={onExpandAll}
         >
-          <span>📖</span>
           <span>{t("quiz.results.review")}</span>
         </button>
       </div>

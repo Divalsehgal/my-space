@@ -21,15 +21,13 @@
   align-items: center;
 
   font-size: $t-font-size-xxs;
-  font-weight: $t-font-weight-bold;
+  font-weight: $t-font-weight-medium;
   color: $t-colors-text-secondary;
-  text-transform: uppercase;
-  letter-spacing: $t-font-letter-spacing-wide-3;
 }
 
 .navCount {
   font-size: $t-font-size-xs;
-  font-weight: $t-font-weight-bold;
+  font-weight: $t-font-weight-semibold;
   color: $t-colors-primary-default;
 }
 
@@ -46,11 +44,6 @@
 .trackFill {
   height: 100%;
   border-radius: $t-radius-sm;
-  background:
-    linear-gradient(
-      90deg,
-      $t-colors-primary-default,
-      $t-colors-primary-hover
-    );
+  background-color: $t-colors-primary-default;
   transition: width $t-motion-duration-slow $t-motion-easing-standard;
 }

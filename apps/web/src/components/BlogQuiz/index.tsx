@@ -62,7 +62,6 @@ export default function BlogQuiz({ quiz }: Readonly<BlogQuizProps>) {
       className={styles.quizContainer}
       aria-label={quiz.title}
     >
-      <div className={styles.ambientGlow} aria-hidden="true" />
 
       {/* Quiz Header */}
       <div className={styles.header}>

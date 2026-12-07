@@ -19,7 +19,7 @@
   align-items: center;
 
   width: 100%;
-  padding: $t-spacing-4 $t-spacing-5;
+  padding: $t-spacing-4 $t-spacing-3;
   border: 1.5px solid $t-colors-border-muted;
   border-radius: $t-radius-md;
 
@@ -81,7 +81,7 @@
   border-radius: 50%;
 
   font-size: $t-font-size-xxs;
-  font-weight: $t-font-weight-bold;
+  font-weight: $t-font-weight-semibold;
   color: $t-colors-text-secondary;
 
   background: $t-colors-surface-glass;
@@ -120,7 +120,7 @@
   border-radius: $t-radius-sm;
 
   font-size: $t-font-size-xxs;
-  font-weight: $t-font-weight-bold;
+  font-weight: $t-font-weight-semibold;
   white-space: nowrap;
 
   &.verdictCorrect {
@@ -162,6 +162,6 @@
 
   margin-bottom: $t-spacing-2;
 
-  font-weight: $t-font-weight-bold;
+  font-weight: $t-font-weight-semibold;
 }
 

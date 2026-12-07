@@ -14,7 +14,7 @@ describe('QuizNavigator', () => {
       />,
     );
 
-    expect(screen.getByText('1 of 2 Answered')).toBeInTheDocument();
+    expect(screen.getByText('1 of 2 answered')).toBeInTheDocument();
   });
 
   it('shows score once submitted', () => {
@@ -29,6 +29,6 @@ describe('QuizNavigator', () => {
       />,
     );
 
-    expect(screen.getByText('1 of 2 Correct (50%)')).toBeInTheDocument();
+    expect(screen.getByText('1 of 2 correct (50%)')).toBeInTheDocument();
   });
 });

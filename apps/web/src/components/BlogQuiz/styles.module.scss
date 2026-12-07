@@ -24,25 +24,6 @@
   }
 }
 
-.ambientGlow {
-  pointer-events: none;
-
-  position: absolute;
-  top: $glow-bleed;
-  right: $glow-bleed;
-
-  width: 260px;
-  height: 260px;
-
-  opacity: 0.25;
-  background:
-    radial-gradient(
-      circle,
-      $t-colors-primary-default 0%,
-      transparent 70%
-    );
-}
-
 /* ---------------- Header ---------------- */
 .header {
   display: flex;
@@ -74,10 +55,8 @@
   border-radius: $t-radius-sm;
 
   font-size: $t-font-size-xxs;
-  font-weight: $t-font-weight-bold;
+  font-weight: $t-font-weight-medium;
   color: $t-colors-primary-default;
-  text-transform: uppercase;
-  letter-spacing: $t-font-letter-spacing-wide-3;
 
   background: color-mix(in srgb, #{$t-colors-primary-default} 10%, transparent);
 }
@@ -152,16 +131,11 @@
   border-radius: $t-radius-sm;
 
   font-size: $t-font-size-base;
-  font-weight: $t-font-weight-bold;
+  font-weight: $t-font-weight-semibold;
   color: $t-colors-background-primary;
 
   appearance: none;
-  background:
-    linear-gradient(
-      135deg,
-      $t-colors-primary-default 0%,
-      $t-colors-primary-hover 100%
-    );
+  background-color: $t-colors-primary-default;
   box-shadow: $t-shadow-brand;
 
   transition: color $t-motion-duration-slow $t-motion-easing-standard, background-color $t-motion-duration-slow $t-motion-easing-standard, border-color $t-motion-duration-slow $t-motion-easing-standard, box-shadow $t-motion-duration-slow $t-motion-easing-standard, transform $t-motion-duration-slow $t-motion-easing-standard, opacity $t-motion-duration-slow $t-motion-easing-standard;

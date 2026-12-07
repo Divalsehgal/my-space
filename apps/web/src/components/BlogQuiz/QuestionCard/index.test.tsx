@@ -68,6 +68,6 @@ describe('QuestionCard', () => {
     );
 
     expect(screen.getByText(/a react framework for production/i)).toBeInTheDocument();
-    expect(screen.getByText('Correct Choice ✓')).toBeInTheDocument();
+    expect(screen.getByText('Correct answer ✓')).toBeInTheDocument();
   });
 });
