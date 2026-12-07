@@ -8,23 +8,16 @@ import Navbar from "@/components/Navbar";
 import type { Metadata, Viewport } from "next";
 import ViewTransition from "@/components/ViewTransition";
 import Providers from "@/components/Providers";
-import { SiteIndexProvider } from "@/components/SiteIndex";
-import CommandCenter from "@/components/CommandCenter";
 import ClickTracker from "@/components/ClickTracker";
-import SpotlightTracker from "@/components/Spotlight";
-import { buildSiteIndex } from "@/lib/site-index";
 import { getT } from "@/i18n/server";
 import { I18nProvider } from "@/i18n/client";
 import { DEFAULT_LOCALE } from "@/i18n/config";
-import { getContentfulPostTitles } from "@/lib/services/contentful";
 import { StackHans } from "@dival-sehgal/fonts/next";
 import { displayFont } from "@/lib/fonts";
-import GamePrompt from "@/components/GamePrompt";
 import Footer from "@/components/Footer";
-import ScrollToTop from "@/components/ScrollToTop";
 import GoogleTracking from "@/components/GoogleTracking";
 
-import { flattenSkillNames, portfolioService } from "@/features/portfolio";
+import { portfolioService } from "@/features/portfolio";
 import Script from "next/script";
 
 import GTMNoScript from "@/components/GTMNoScript";
@@ -147,16 +140,11 @@ export function generateMetadata(): Metadata {
 
 export default async function RootLayout({
   children,
-  modal,
 }: Readonly<{
   children: React.ReactNode;
-  /** Intercepted routes shown as modals, e.g. /architecture. */
-  modal?: React.ReactNode;
 }>) {
   const { config } = await portfolioService.getConfig();
-  const posts = await getContentfulPostTitles();
   const t = getT(DEFAULT_LOCALE);
-  const siteIndex = buildSiteIndex(config, posts ?? [], t);
 
   return (
     <html lang={DEFAULT_LOCALE} data-theme="light" suppressHydrationWarning={true}>
@@ -171,21 +159,14 @@ export default async function RootLayout({
           {t("common.skipToContent")}
         </a>
         <I18nProvider locale={DEFAULT_LOCALE}>
-        <SiteIndexProvider index={siteIndex}>
         <Providers>
           <Navbar brand={t("common.siteName")} />
           <ViewTransition>
             <main id="main-content">{children}</main>
           </ViewTransition>
-          {modal}
           <Footer brand={t("common.siteName")} socialItems={config?.socials || []} email={config?.contact?.email} />
-          <ScrollToTop />
-          <GamePrompt items={flattenSkillNames(config?.skills ?? {})} />
-          <CommandCenter />
           <ClickTracker />
-          <SpotlightTracker />
         </Providers>
-        </SiteIndexProvider>
         </I18nProvider>
       </body>
     </html>

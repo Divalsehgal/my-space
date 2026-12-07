@@ -66,7 +66,6 @@ describe("Navbar Component", () => {
   it("renders navigation links on desktop", () => {
     renderWithTheme(<Navbar />);
     expect(screen.getByTestId("navlink-/#home")).toBeInTheDocument();
-    expect(screen.getByTestId("navlink-/#skills")).toBeInTheDocument();
   });
 
   it("opens the mobile menu when the hamburger icon is clicked", () => {
@@ -90,7 +89,7 @@ describe("Navbar Component", () => {
     expect(screen.getByLabelText("Close menu")).toBeInTheDocument();
 
     // Click a link
-    const mobileLinks = screen.getAllByTestId("navlink-/#skills");
+    const mobileLinks = screen.getAllByTestId("navlink-/#projects");
     const mobileLink = mobileLinks.length > 1 ? mobileLinks[1] : mobileLinks[0];
 
     fireEvent.click(mobileLink);

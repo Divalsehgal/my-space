@@ -2,9 +2,6 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import ErrorPage from "./error";
 import NotFound, { generateMetadata } from "./not-found";
-import ModalDefault from "./@modal/default";
-import ModalHome from "./@modal/page";
-import ModalCatchAll from "./@modal/[...catchAll]/page";
 
 jest.mock("@/components/NotFound", () => jest.requireActual("@/test-utils/server").stub("NotFound"));
 
@@ -34,11 +31,5 @@ describe("app status pages", () => {
     render(<NotFound />);
     expect(screen.getByTestId("NotFound")).toBeInTheDocument();
     expect(generateMetadata().robots).toEqual({ index: false, follow: true });
-  });
-
-  it("renders empty modal slots", () => {
-    expect(ModalDefault()).toBeNull();
-    expect(ModalHome()).toBeNull();
-    expect(ModalCatchAll()).toBeNull();
   });
 });

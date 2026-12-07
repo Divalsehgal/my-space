@@ -19,7 +19,7 @@ describe("useActiveSection", () => {
       observe = observe;
       disconnect = disconnect;
     };
-    document.body.innerHTML = `<section id="skills"></section><section id="projects"></section>`;
+    document.body.innerHTML = `<section id="experience"></section><section id="projects"></section>`;
   });
 
   afterEach(() => {
@@ -33,8 +33,8 @@ describe("useActiveSection", () => {
     expect(result.current).toBeNull();
 
     const projects = document.getElementById("projects") as HTMLElement;
-    const skills = document.getElementById("skills") as HTMLElement;
-    act(() => callback([{ isIntersecting: false, target: skills }, { isIntersecting: true, target: projects }]));
+    const experience = document.getElementById("experience") as HTMLElement;
+    act(() => callback([{ isIntersecting: false, target: experience }, { isIntersecting: true, target: projects }]));
     expect(result.current).toBe("/#projects");
 
     act(() => callback([{ isIntersecting: false, target: projects }]));

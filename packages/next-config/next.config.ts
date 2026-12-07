@@ -12,7 +12,6 @@ const nextConfig: NextConfig = {
             "@radix-ui/react-tooltip",
             "framer-motion",
             "@xyflow/react",
-            "@react-three/fiber",
         ],
     },
     images: {

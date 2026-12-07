@@ -4,9 +4,11 @@
 .theme-toggle {
   width: $t-spacing-10;
   height: $t-spacing-10;
-  border: 1px solid $t-colors-border-subtle;
+  border: 0;
 
   color: $t-colors-text-primary;
+
+  background-color: $t-colors-surface-neutral-subtle;
 
   transition: transform $t-motion-duration-slow $t-motion-easing-emphasized;
 
