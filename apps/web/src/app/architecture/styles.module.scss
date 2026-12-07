@@ -7,3 +7,30 @@
     padding-block: $t-spacing-8 $t-spacing-16;
   }
 }
+
+.facts {
+  display: grid;
+  max-width: 65ch;
+  margin: 0 0 $t-spacing-10;
+
+  &__row {
+    display: grid;
+    gap: $t-spacing-1 $t-spacing-6;
+    padding-block: $t-spacing-3;
+    border-top: 1px solid $t-colors-border-default;
+
+    @media (width >= 768px) {
+      grid-template-columns: 9rem 1fr;
+    }
+  }
+
+  dt {
+    font-size: $t-font-size-sm;
+    color: $t-colors-text-secondary;
+  }
+
+  dd {
+    margin: 0;
+    color: $t-colors-text-primary;
+  }
+}

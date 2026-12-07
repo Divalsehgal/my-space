@@ -14,7 +14,7 @@ export function generateMetadata(): Metadata {
   };
 }
 
-/** The chatbot's low-level design; in-app clicks open it as a modal, like /architecture. */
+/** The chatbot's low-level design. */
 export default function ChatbotLldPage() {
   const t = getT();
   return (

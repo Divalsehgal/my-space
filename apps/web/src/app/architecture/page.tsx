@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Architecture from "@/containers/Architecture";
-import { CHATBOT_LLD, CHATBOT_LLD_HREF, getArchitecture } from "@/containers/Architecture/data";
+import { CHATBOT_LLD, CHATBOT_LLD_HREF, getArchitecture, SITE_FACTS } from "@/containers/Architecture/data";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import FluidContainer from "@/components/FluidContainer";
 import { getT } from "@/i18n/server";
@@ -17,7 +17,7 @@ export function generateMetadata(): Metadata {
   };
 }
 
-/** Direct visits and refreshes land here; in-app clicks open the same view as a modal. */
+/** The architecture overview. */
 export default async function ArchitecturePage() {
   const t = getT();
   const data = await getArchitecture();
@@ -25,7 +25,16 @@ export default async function ArchitecturePage() {
     <div className={`page-scroll ${styles.page}`}>
       <Breadcrumbs items={[{ label: t("nav.architecture"), href: "/architecture" }]} />
       <FluidContainer as="section" className={styles["page__body"]}>
-        <Architecture data={data} headingLevel="h1" related={CHATBOT_LLD.nodes.length ? { href: CHATBOT_LLD_HREF, label: CHATBOT_LLD.title ?? "Chatbot LLD" } : undefined} />
+        <Architecture data={data} headingLevel="h1" related={CHATBOT_LLD.nodes.length ? { href: CHATBOT_LLD_HREF, label: CHATBOT_LLD.title ?? "Chatbot LLD" } : undefined}>
+          <dl className={styles.facts}>
+            {SITE_FACTS.map(({ label, text }) => (
+              <div key={label} className={styles["facts__row"]}>
+                <dt>{label}</dt>
+                <dd>{text}</dd>
+              </div>
+            ))}
+          </dl>
+        </Architecture>
       </FluidContainer>
     </div>
   );

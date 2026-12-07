@@ -39,12 +39,9 @@
 
   &__label {
     margin: 0 0 $t-spacing-3;
-
     font-size: $t-font-size-xxs;
     font-weight: $t-font-weight-semibold;
     color: $t-colors-text-secondary;
-    text-transform: uppercase;
-    letter-spacing: $t-font-letter-spacing-wide-2;
   }
 
   &__nodes {

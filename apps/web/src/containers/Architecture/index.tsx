@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import LazyArchitectureDiagram from "./LazyArchitectureDiagram";
 import ArchitectureTiers from "./ArchitectureTiers";
@@ -7,16 +8,18 @@ import styles from "./styles.module.scss";
 
 interface ArchitectureProps {
   data?: ArchitectureConfig;
-  /** h1 on its own page, h2 inside the modal over another page. */
+  /** h1 on a page of its own, h2 when embedded. */
   headingLevel?: "h1" | "h2";
-  /** For the modal's aria-labelledby. */
+  /** For aria-labelledby. */
   titleId?: string;
   /** A related diagram (HLD ↔ chatbot LLD), shown as a button in the header. */
   related?: { href: string; label: string };
+  /** Shown between the header and the diagram. */
+  children?: ReactNode;
 }
 
 /** The system map: stacked tiers on phones, the interactive diagram from tablet up. */
-export default function Architecture({ data, headingLevel: Heading = "h2", titleId, related }: Readonly<ArchitectureProps>) {
+export default function Architecture({ data, headingLevel: Heading = "h2", titleId, related, children }: Readonly<ArchitectureProps>) {
   const t = getT();
   if (!data?.nodes?.length) {
     return null;
@@ -30,7 +33,6 @@ export default function Architecture({ data, headingLevel: Heading = "h2", title
         </Heading>
         <p className={styles["architecture__subtitle"]}>{data.subtitle ?? t("architecture.subtitle")}</p>
         {related && (
-          // scroll={false}: inside the modal this swaps the diagram in place.
           <Link href={related.href} scroll={false} className={styles["architecture__related"]}>
             {related.label}
             <span aria-hidden="true">{" ↗"}</span>
@@ -38,6 +40,7 @@ export default function Architecture({ data, headingLevel: Heading = "h2", title
         )}
       </header>
 
+      {children}
       <ArchitectureTiers nodes={data.nodes} edges={data.edges} layers={data.layers} />
       <LazyArchitectureDiagram nodes={data.nodes} edges={data.edges} layers={data.layers} />
     </div>
