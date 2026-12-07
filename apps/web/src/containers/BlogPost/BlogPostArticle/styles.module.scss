@@ -8,13 +8,7 @@
   font-size: $t-font-size-base;
   color: $t-colors-text-primary;
 
-  background:
-    radial-gradient(
-      circle at top right,
-      $t-colors-surface-brand-subtle,
-      transparent 40%
-    ),
-    $t-colors-background-primary;
+  background-color: $t-colors-background-primary;
 
   &__layout {
     display: grid;
@@ -62,6 +56,16 @@
     }
   }
 
+  &__mobile-toc-summary {
+    cursor: pointer;
+
+    padding-block: $t-spacing-3;
+
+    font-size: $t-font-size-lg;
+    font-weight: $t-font-weight-semibold;
+    color: $t-colors-text-primary;
+  }
+
   &__main {
     width: 100%;
     min-width: 0; // prevent blowout
@@ -69,38 +73,23 @@
   }
 
   &__header {
-    position: relative;
-
     max-width: 800px;
     margin-bottom: $t-spacing-8;
-    padding-bottom: $t-spacing-4;
+    padding-bottom: $t-spacing-6;
     border-bottom: 1px solid $t-colors-border-muted;
 
     overflow-wrap: break-word;
 
-    &::after {
-      content: "";
-
-      position: absolute;
-      bottom: $hairline-offset;
-      left: 0;
-
-      width: 100%;
-      height: $t-spacing-1;
-
-      background: $t-colors-primary-default;
-    }
   }
 
   &__title {
-    @include heading-xl;
-
     margin: $t-spacing-0;
-    color: $t-colors-text-primary;
 
-    @media (width >= $t-breakpoint-desktop) {
-      font-size: $t-font-size-5xl;
-    }
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    font-weight: $t-font-weight-semibold;
+    line-height: $t-font-line-height-tight;
+    color: $t-colors-text-primary;
+    letter-spacing: $t-font-letter-spacing-tight-1;
   }
 
   &__meta {
@@ -109,8 +98,9 @@
     gap: $t-spacing-3 $t-spacing-6;
     align-items: center;
 
-    margin-top: $t-spacing-2;
+    margin-top: $t-spacing-4;
 
+    font-size: $t-font-size-sm;
     color: $t-colors-text-secondary;
 
     p {
@@ -140,27 +130,5 @@
   &__read-time {
     font-size: $t-font-size-sm;
     color: $t-colors-text-secondary;
-  }
-
-  &[data-reading-mode="true"] {
-    // Distraction-free: drop the brand glow behind the text.
-    background: $t-colors-background-primary;
-
-    // ~65-75 characters per line at the larger reading size.
-    .blog-post__layout {
-      grid-template-columns: 1fr;
-      max-width: 720px;
-      margin: 0 auto;
-    }
-
-    .blog-post__sidebar,
-    .blog-post__mobile-toc {
-      display: none;
-    }
-
-    .blog-post__main,
-    .blog-post__header {
-      max-width: 100%;
-    }
   }
 }

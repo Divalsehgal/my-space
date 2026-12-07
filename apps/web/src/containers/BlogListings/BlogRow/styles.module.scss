@@ -1,0 +1,58 @@
+@use "variables.scss" as *;
+
+.row {
+  display: grid;
+  gap: $t-spacing-2 $t-spacing-8;
+  padding-block: $t-spacing-6;
+  border-top: 1px solid $t-colors-border-default;
+
+  @media (width >= 768px) {
+    grid-template-columns: 12rem 1fr;
+  }
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: $t-spacing-1;
+
+  margin: 0;
+
+  font-size: $t-font-size-sm;
+  color: $t-colors-text-secondary;
+}
+
+.views {
+  font-variant-numeric: tabular-nums;
+  color: $t-colors-text-tertiary;
+
+  &::after {
+    content: " views";
+  }
+}
+
+.title {
+  margin: 0 0 $t-spacing-2;
+
+  font-size: $t-font-size-xl;
+  font-weight: $t-font-weight-semibold;
+  line-height: $t-font-line-height-tight;
+  letter-spacing: $t-font-letter-spacing-tight-1;
+
+  a {
+    color: $t-colors-text-primary;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+      text-decoration-color: $t-colors-border-default;
+      text-underline-offset: 0.25em;
+    }
+  }
+}
+
+.excerpt {
+  max-width: 65ch;
+  margin: 0;
+  color: $t-colors-text-secondary;
+}

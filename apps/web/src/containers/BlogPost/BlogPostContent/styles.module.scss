@@ -8,7 +8,7 @@
   min-width: 0;
   max-width: 800px;
 
-  font-size: calc(var(--reading-font-scale, 1) * #{$t-font-size-base});
+  font-size: $t-font-size-base;
   line-height: $t-font-line-height-relaxed;
   color: $t-colors-text-primary-muted;
   overflow-wrap: break-word;
@@ -82,7 +82,7 @@
     margin-top: $t-spacing-8;
     margin-bottom: $t-spacing-4;
 
-    font-weight: $t-font-weight-bold;
+    font-weight: $t-font-weight-semibold;
     line-height: $t-font-line-height-tight;
     color: $t-colors-text-primary;
     text-wrap: balance;
@@ -151,7 +151,7 @@
     color: $t-colors-text-primary-muted;
 
     &::marker {
-      font-weight: $t-font-weight-bold;
+      font-weight: $t-font-weight-semibold;
       color: $t-colors-primary-default;
     }
 
@@ -230,11 +230,8 @@
 
     th,
     :global(th) {
-      font-weight: $t-font-weight-bold;
+      font-weight: $t-font-weight-medium;
       color: $t-colors-text-primary;
-      text-transform: uppercase;
-      letter-spacing: $t-font-letter-spacing-wide-2;
-
       background: $t-colors-surface-brand-subtle;
 
       @include label-md;
@@ -246,27 +243,8 @@
     }
   }
 
-  // Reading mode (set on the article by ReadingModeControls): larger, airier
-  // text in a neutral colour. The default prose colour is the brand accent in
-  // dark mode, which tires the eye over a long read.
-  :global([data-reading-mode="true"]) & {
-    max-width: none;
-    font-size: calc(var(--reading-font-scale, 1) * #{$t-font-size-base} * 1.125);
-    // stylelint-disable-next-line scale-unlimited/declaration-strict-value -- unitless so it scales with the A-/A+ font size; looser than the 1.6 token for long reads
-    line-height: 1.75;
-    color: $t-colors-text-secondary;
-
-    li {
-      color: inherit;
-    }
-
-    p {
-      margin-bottom: $t-spacing-6;
-
-      &:last-child {
-        margin-bottom: $t-spacing-0;
-      }
-    }
+  @media (width >= $t-breakpoint-tablet) {
+    font-size: $t-font-size-lg;
   }
 
   @media (width >= $t-breakpoint-tablet) {

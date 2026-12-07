@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState, useTransition, type ChangeEvent, type ReactNode } from "react";
-import clsx from "clsx";
 import { useT } from "@/i18n/client";
 import styles from "./styles.module.scss";
 
@@ -15,7 +14,7 @@ export type SearchablePost = {
 
 /**
  * The only interactive part of the blog listing: the search box and the
- * filtered grid. Cards arrive pre-rendered, so no post data beyond the search
+ * filtered list. Cards arrive pre-rendered, so no post data beyond the search
  * text is sent to the browser.
  */
 export default function BlogSearch({ posts }: Readonly<{ posts: SearchablePost[] }>) {
@@ -31,13 +30,10 @@ export default function BlogSearch({ posts }: Readonly<{ posts: SearchablePost[]
   };
 
   const visible = useMemo(() => (query ? posts.filter((post) => post.haystack.includes(query)) : posts), [posts, query]);
-  // Lead story only for the unfiltered list, and only when there's a row to lead.
-  const hasLead = !query && visible.length > 2;
 
   return (
     <>
       <div className={styles["blog-search__bar"]}>
-        <h2 className={styles["blog-search__title"]} data-split>{t("blog.allPosts")}</h2>
         <input
           type="search"
           placeholder={t("blog.search")}
@@ -48,16 +44,9 @@ export default function BlogSearch({ posts }: Readonly<{ posts: SearchablePost[]
         />
       </div>
 
-      <div className={styles["blog-search__grid"]}>
+      <div>
         {visible.length > 0 ? (
-          visible.map((post, index) => (
-            <div
-              key={post.id}
-              className={clsx(styles["blog-search__cell"], hasLead && index === 0 && styles["blog-search__cell--lead"])}
-            >
-              {post.card}
-            </div>
-          ))
+          visible.map((post) => <div key={post.id}>{post.card}</div>)
         ) : (
           <p className={styles["blog-search__empty"]}>{t("blog.noResults")}</p>
         )}

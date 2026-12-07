@@ -1,105 +1,30 @@
 @use "variables.scss" as *;
-@use "mixins" as *;
-@use "constants.scss" as *;
 
 .blogs {
-  min-height: 100vh;
   padding: $t-spacing-8 0 $t-spacing-20;
-  background-color: transparent; // the site-wide galaxy shows through
 
   &__header {
-    margin-bottom: $t-spacing-16;
+    margin-bottom: $t-spacing-10;
     padding-top: $t-spacing-12;
   }
 
   &__title {
-    margin: 0 0 $t-spacing-6;
+    margin: 0 0 $t-spacing-4;
 
-    font-family: var(--font-display), var(--font-body);
-    font-size: clamp(2.75rem, 8vw, 6.5rem);
-    font-weight: $t-font-weight-bold;
-    line-height: $line-height-display;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    line-height: $t-font-line-height-tight;
     color: $t-colors-text-primary;
-    letter-spacing: $t-font-letter-spacing-tight-2;
-
+    letter-spacing: $t-font-letter-spacing-tight-1;
   }
 
   &__description {
-    @include body-lg;
-
-    position: relative;
-    z-index: 1;
-
     max-width: 46ch;
     margin: 0;
-
+    font-size: $t-font-size-lg;
     color: $t-colors-text-secondary;
-
-    animation: blogs-rise 1.2s $t-motion-duration-slow $t-motion-easing-emphasized both;
-  }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  &__featured {
-    margin-bottom: $t-spacing-16;
   }
 }
 
 .blogs-empty-state {
-  min-height: 60vh;
-  padding: $t-spacing-20 0;
+  padding-top: $t-spacing-12;
 }
-
-.blogs-title {
-  margin-bottom: $t-spacing-8;
-  font-size: $t-font-size-5xl;
-  font-weight: $t-font-weight-bold;
-  color: $t-colors-text-primary;
-
-  @media (width >= $t-breakpoint-tablet) {
-    font-size: $t-font-size-6xl;
-  }
-}
-
-.blogs-empty-message {
-  max-width: 600px;
-  font-size: $t-font-size-lg;
-  line-height: $t-font-line-height-relaxed;
-  color: $t-colors-text-secondary;
-}
-
-@keyframes blogs-rise {
-  from {
-    transform: translateY(24px);
-    opacity: 0;
-  }
-
-  to {
-    transform: none;
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .blogs__description {
-    animation: none;
-  }
-}
-

@@ -2,12 +2,6 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import BlogPageContent from "./index";
 import type { ContentfulPost } from "@/types";
 
-jest.mock("@/components/Carousel", () => {
-  return function MockCarousel() {
-    return <div data-testid="carousel">Carousel</div>;
-  };
-});
-
 const posts: ContentfulPost[] = [
   {
     id: "1",

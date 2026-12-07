@@ -16,6 +16,8 @@ interface TableOfContentsProps {
   items: TocItem[];
   /** Translated heading; passed in so this renders in server and client trees. */
   title: string;
+  /** The title still labels the nav; hide it when a parent already shows it. */
+  hideTitle?: boolean;
 }
 
 /**
@@ -25,6 +27,7 @@ interface TableOfContentsProps {
 export default function TableOfContents({
   items,
   title,
+  hideTitle = false,
 }: Readonly<TableOfContentsProps>) {
   const [activeId, setActiveId] = useState<string>(items?.[0]?.id || "");
 
@@ -62,7 +65,7 @@ export default function TableOfContents({
 
   return (
     <nav className={styles.toc} aria-label={title}>
-      <div className={styles.toc__title}>{title}</div>
+      {!hideTitle && <div className={styles.toc__title}>{title}</div>}
       <ul className={styles.toc__list}>
         {items.map((item) => {
           const isActive = activeId === item.id;

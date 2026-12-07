@@ -8,8 +8,6 @@ import { formatDate } from "@/utils/date";
 import BlogViewTracker from "@/components/BlogViewTracker";
 import BlogQuiz from "@/components/BlogQuiz";
 import ViewTransition from "@/components/ViewTransition";
-import ReadingProgressBar from "@/components/ReadingProgressBar";
-import ReadingModeControls from "@/components/ReadingModeControls";
 import { contentfulToPlainText } from "@/lib/contentful/plain-text";
 import BlogPostContent from "../BlogPostContent";
 import styles from "./styles.module.scss";
@@ -40,7 +38,6 @@ export default function BlogPostArticle({ post, t, trackViews = true, children }
 
   return (
     <article id="blog-article" className={styles["blog-post"]}>
-      <ReadingProgressBar targetId="blog-article" />
       <FluidContainer maxWidth="1400px">
         <div className={styles["blog-post__layout"]}>
           <div className={styles["blog-post__sidebar"]}>
@@ -61,12 +58,13 @@ export default function BlogPostArticle({ post, t, trackViews = true, children }
                   {t("post.readingTime", { minutes: readTimeMinutes })}
                 </span>
                 {trackViews && <BlogViewTracker slug={post.slug} />}
-                <ReadingModeControls />
               </div>
             </header>
-            <div className={styles["blog-post__mobile-toc"]}>
-              <TableOfContents items={tocItems} title={tocTitle} />
-            </div>
+            {/* Collapsed: a full contents list would push the first paragraph a screen or more down. */}
+            <details className={styles["blog-post__mobile-toc"]}>
+              <summary className={styles["blog-post__mobile-toc-summary"]}>{tocTitle}</summary>
+              <TableOfContents items={tocItems} title={tocTitle} hideTitle />
+            </details>
             <BlogPostContent>
               {content}
               {post.quiz && <BlogQuiz quiz={post.quiz} />}
