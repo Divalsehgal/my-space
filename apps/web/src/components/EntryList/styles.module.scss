@@ -66,3 +66,65 @@
   font-size: $t-font-size-sm;
   color: $t-colors-text-tertiary;
 }
+
+// The folded detail under a row: a native <details>, so it works without JavaScript.
+.more {
+  &__summary {
+    cursor: pointer;
+
+    display: inline-flex;
+    gap: $t-spacing-2;
+    align-items: center;
+
+    min-height: $t-spacing-11;
+
+    font-size: $t-font-size-sm;
+    color: $t-colors-primary-default;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    // Chevron drawn from borders; turns when the row is open.
+    &::after {
+      content: "";
+
+      transform: translateY(-2px) rotate(45deg);
+
+      width: $t-spacing-2;
+      height: $t-spacing-2;
+      border-right: 2px solid currentcolor;
+      border-bottom: 2px solid currentcolor;
+
+      transition: transform $t-motion-duration-base $t-motion-easing-standard;
+    }
+  }
+
+  &[open] &__summary::after {
+    transform: translateY(1px) rotate(225deg);
+  }
+
+  &__hide,
+  &[open] &__show {
+    display: none;
+  }
+
+  &[open] &__hide {
+    display: inline;
+  }
+
+  &__points {
+    display: grid;
+    gap: $t-spacing-3;
+
+    max-width: 62ch;
+    margin: $t-spacing-2 0 0;
+    padding-inline-start: $t-spacing-5;
+
+    font-size: $t-font-size-base;
+    line-height: $t-font-line-height-relaxed;
+    color: $t-colors-text-secondary;
+    list-style: disc;
+  }
+}

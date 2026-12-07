@@ -17,7 +17,24 @@ describe("ExperienceSection Container", () => {
     );
     expect(screen.getByRole("heading", { name: "Engineer, EPAM" })).toBeInTheDocument();
     expect(screen.getByText("Shipped it")).toBeInTheDocument();
-    expect(screen.queryByText("Second")).not.toBeInTheDocument();
+    // The rest of the bullets are there, folded in a closed details element.
+    expect(screen.getByText("Second").closest("details")).not.toHaveAttribute("open");
     expect(screen.getByText("2022-Present")).toBeInTheDocument();
+  });
+
+  it("folds the remaining bullets under a count of how many there are", () => {
+    const { container } = render(
+      <ExperienceSection
+        items={[
+          { role: "A", company: "X", period: "2024", description: [{ text: "Lead" }, { text: "Two" }, { text: "Three" }] },
+          { role: "B", company: "Y", period: "2023", description: [{ text: "Only one" }, { text: "Extra" }] },
+          { role: "C", company: "Z", period: "2022", description: [{ text: "Alone" }] },
+        ]}
+      />,
+    );
+    expect(screen.getByText("Show 2 more points")).toBeInTheDocument();
+    expect(screen.getByText("Show 1 more point")).toBeInTheDocument();
+    expect(container.querySelectorAll("details")).toHaveLength(2);
+    expect(screen.getByText("Three")).toBeInTheDocument();
   });
 });

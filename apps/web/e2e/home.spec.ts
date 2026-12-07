@@ -72,6 +72,17 @@ test.describe("home sections", () => {
     }
   });
 
+  test("each job folds its extra bullets, and opening one closes the others", async ({ page }) => {
+    await page.goto("/");
+    const jobs = page.locator("#experience details");
+    expect(await jobs.count()).toBeGreaterThan(1);
+    await jobs.nth(0).locator("summary").click();
+    await expect(jobs.nth(0)).toHaveAttribute("open", "");
+    await jobs.nth(1).locator("summary").click();
+    await expect(jobs.nth(1)).toHaveAttribute("open", "");
+    await expect(jobs.nth(0)).not.toHaveAttribute("open", "");
+  });
+
   test("the portrait is only rendered beside the copy on wide screens", async ({ page, isMobile }) => {
     await page.goto("/");
     const portrait = page.locator('#home img[src*="me"]');
