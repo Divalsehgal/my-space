@@ -6,7 +6,9 @@
 .content {
   width: 100%;
   min-width: 0;
-  max-width: 800px;
+
+  // About 70 characters a line at the 20px reading size; the post header uses the same width.
+  max-width: 46rem;
 
   font-size: $t-font-size-base;
   line-height: $t-font-line-height-relaxed;
@@ -100,16 +102,16 @@
   // One clear step per level, so headings never tie with the page title
   // (which is 40px on phones) or with each other.
   h2 {
-    font-size: $t-font-size-xl;
+    font-size: $t-font-size-lg;
     letter-spacing: $t-font-letter-spacing-tight-1;
   }
 
   h3 {
-    font-size: $t-font-size-lg;
+    font-size: $t-font-size-md;
   }
 
   h4 {
-    font-size: $t-font-size-md;
+    font-size: $t-font-size-base;
   }
 
   h5,
@@ -215,6 +217,9 @@
     :global(td) {
       padding: $t-spacing-4 $t-spacing-6;
       border-bottom: 1px solid $t-colors-border-subtle;
+
+      font-size: $t-font-size-sm;
+      line-height: $t-font-line-height-normal;
       text-align: left;
       vertical-align: top;
 
@@ -243,21 +248,22 @@
     }
   }
 
+  // Reading size from tablet up: 20px body, then 32 / 24 / 20 for h2 / h3 / h4.
+  // Each step is about 1.25x, so a heading is clearly a heading without
+  // shouting over the paragraph under it.
   @media (width >= $t-breakpoint-tablet) {
-    font-size: $t-font-size-lg;
-  }
+    font-size: $t-font-size-md;
 
-  @media (width >= $t-breakpoint-tablet) {
     h2 {
-      font-size: $t-font-size-2xl;
-    }
-
-    h3 {
       font-size: $t-font-size-xl;
     }
 
-    h4 {
+    h3 {
       font-size: $t-font-size-lg;
+    }
+
+    h4 {
+      font-size: $t-font-size-md;
     }
   }
 }
