@@ -121,7 +121,7 @@ function serviceLayer(add, { apiRoutes, integrations, wrangler, crons, chatModel
     [true, { id: "api-routes", type: "backend", label: "API routes", owns: ["app/api"], description: `Next.js route handlers: ${apiRoutes.join(", ") || "none"}.` }],
     [integrations.worker, { id: "chatbot-worker", type: "backend", label: "AI Chatbot Worker", description: `Cloudflare Worker "${wrangler?.name}": retrieval-augmented chat${cronNote}. Uses ${bindings.join(", ") || "no bindings"}${chatModel ? ` and ${chatModel}` : ""}.` }],
     [integrations.contentful, { id: "contentful", type: "external", label: "Contentful CMS", owns: ["lib/services/contentful"], description: `Blog content over GraphQL${/revalidateTag/.test(revalidateRoute) ? "; a publish webhook busts the cache by tag" : ""}.` }],
-    [integrations.portfolioConfig, { id: "portfolio-config", type: "data", label: "Portfolio Config", description: `JSON in a GitHub repo, validated with Zod${configRevalidate ? `, refreshed every ${configRevalidate}s` : ""}.` }],
+    [integrations.portfolioConfig, { id: "portfolio-config", type: "data", label: "Portfolio Config", description: "Contentful portfolioItem entries (socials, skills, experience, projects), synced into the build and validated with Zod." }],
     [integrations.notion, { id: "notion", type: "data", label: "Notion", owns: ["lib/services/notion"], description: "Contact submissions are stored as database rows." }],
     [integrations.redis, { id: "redis", type: "data", label: "Upstash Redis", owns: ["lib/redis"], description: "Blog view counts, visitor stats and rate limiting." }],
     [integrations.analytics, { id: "google-analytics", type: "external", label: "Google Analytics / GTM", description: "GA4 via gtag/GTM, client-side only; skipped in owner mode." }],
@@ -151,7 +151,7 @@ function buildEdges(graph, allNodes, integrations) {
   }
   link("shell-widgets", "chatbot-worker", "chat", { animated: true });
   link("shell-widgets", "google-analytics", "page views");
-  link("features/portfolio", "portfolio-config", "fetches JSON");
+  link("features/portfolio", "portfolio-config", "reads JSON");
   if (integrations.workerSubmitsContact) {
     link("chatbot-worker", "api-routes", "submits contact", { curvature: 0.5 });
   }

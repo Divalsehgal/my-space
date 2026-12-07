@@ -58,7 +58,7 @@ const revalidateRoute = read("src/app/api/revalidate/route.ts");
 
 const integrations = {
   contentful: has("src/lib/services/contentful.ts"),
-  portfolioConfig: /raw\.githubusercontent\.com/.test(portfolioService),
+  portfolioConfig: /data\/portfolio\.json/.test(portfolioService),
   notion: has("src/lib/services/notion.ts"),
   redis: Boolean(deps["@upstash/redis"]),
   analytics: has("src/components/GoogleTracking/index.tsx"),
@@ -74,7 +74,7 @@ const integrations = {
 const { nodes, edges } = buildLayers({ root: ROOT, walk, apiRoutes, integrations, wrangler, crons, chatModel, configRevalidate, revalidateRoute, versions: { next: version("next"), react: version("react") } });
 
 const output =
-  JSON.stringify({ title: "Architecture", subtitle: "App shell → pages → feature modules → shared code → services, read from this site's imports on every build.", layers: LAYER_LIST, nodes, edges }, null, 2) + "\n";
+  JSON.stringify({ title: "How this site is built", subtitle: "App shell → pages → feature modules → shared code → services, read from this site's imports on every build.", layers: LAYER_LIST, nodes, edges }, null, 2) + "\n";
 
 // ---- Chatbot LLD ------------------------------------------------------------
 /** Value of `const NAME = <literal>` in the Worker source, or the fallback. */

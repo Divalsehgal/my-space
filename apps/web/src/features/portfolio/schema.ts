@@ -83,7 +83,7 @@ export const ArchitectureConfigSchema = z.object({
 });
 
 /**
- * The GitHub `portfolio-config` JSON now holds data only: links, contact email,
+ * The portfolio data (Contentful `portfolioItem` entries, synced at build time) holds data only: links, contact email,
  * socials and the structured lists (skills, experience, projects). All copy —
  * name, subtitle, about text, SEO title/description, UI labels — comes from the
  * Contentful `translation` model (src/i18n). Fields not listed here are ignored
