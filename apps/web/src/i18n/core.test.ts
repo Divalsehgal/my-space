@@ -9,7 +9,7 @@ describe("i18n core", () => {
   it("uses the dictionary, then the default locale, then the key", () => {
     const t = createTranslator({ "nav.home": "Startseite" }, "de");
     expect(t("nav.home")).toBe("Startseite");
-    expect(t("nav.about")).toBe(en["nav.about"]);
+    expect(t("nav.projects")).toBe(en["nav.projects"]);
     expect(t("not.a.key" as never)).toBe("not.a.key");
   });
 
