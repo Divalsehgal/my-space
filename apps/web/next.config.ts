@@ -107,6 +107,12 @@ const nextConfig: NextConfig = {
       path.join(__dirname, "../../packages/ui/src/styles"),
     ],
   },
+  // Chat requests go through the site's own origin to the Worker (see lib/config/chatbot.ts).
+  rewrites() {
+    // Inline default: this file can't import from src (see the note above).
+    const worker = process.env.CHATBOT_WORKER_URL || process.env.NEXT_PUBLIC_CHATBOT_URL || "https://ai-chatbot-widget.sehgaldival.workers.dev";
+    return Promise.resolve([{ source: "/chatbot-api/:path*", destination: `${worker}/:path*` }]);
+  },
   redirects() {
     // The About page was merged into the home hero; Search Console still had
     // `/about` as a 404, so send it (and its ranking signals) to the home page.

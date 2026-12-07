@@ -1,4 +1,5 @@
 import { revalidatePath, revalidateTag } from "next/cache";
+import { DEFAULT_WORKER_URL } from "@/lib/config/chatbot";
 import { NextResponse } from "next/server";
 
 export async function POST(request: Request) {
@@ -25,7 +26,7 @@ export async function POST(request: Request) {
 
     // NEW: If we are updating Contentful content, also trigger the AI to re-seed its memory
     if (tag === "contentful") {
-      const workerUrl = process.env.NEXT_PUBLIC_CHATBOT_URL || "https://ai-chatbot-widget.sehgaldival.workers.dev";
+      const workerUrl = process.env.NEXT_PUBLIC_CHATBOT_URL || DEFAULT_WORKER_URL;
       const seedSecret = process.env.CHATBOT_SEED_SECRET;
       
       if (seedSecret) {

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useT } from '@/i18n/client';
+import { CHATBOT_BASE_URL } from '@/lib/config/chatbot';
 import { isContactIntent } from '../ChatPanel/ChatContactForm/contactFlow';
 import { isSource, processStream, type MessageSource, type StreamMessage } from './sseStream';
 
@@ -42,17 +43,22 @@ export function isAbortError(error: unknown): boolean {
   return error instanceof DOMException && error.name === 'AbortError';
 }
 
-const BASE_URL =
-  process.env.NEXT_PUBLIC_CHATBOT_URL ||
-  (process.env.NODE_ENV === 'development'
-    ? 'http://localhost:8787'
-    : 'https://ai-chatbot-widget.sehgaldival.workers.dev');
+const BASE_URL = CHATBOT_BASE_URL;
 
 export function useChat() {
   const t = useT();
   const [messages, setMessages] = useState<Message[]>([]);
   const [isTyping, setIsTyping] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
+  // Mirrors of state for callbacks that must stay stable while tokens stream in:
+  // `typingRef` also closes the window where two quick sends both see isTyping=false.
+  const typingRef = useRef(false);
+  const messagesRef = useRef<Message[]>([]);
+  messagesRef.current = messages;
+  const setTyping = useCallback((value: boolean) => {
+    typingRef.current = value;
+    setIsTyping(value);
+  }, []);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -99,7 +105,7 @@ export function useChat() {
       abortRef.current?.abort();
       const controller = new AbortController();
       abortRef.current = controller;
-      setIsTyping(true);
+      setTyping(true);
 
       try {
         const response = await fetch(`${BASE_URL}/api/chat`, {
@@ -139,17 +145,17 @@ export function useChat() {
       } finally {
         if (abortRef.current === controller) {
           abortRef.current = null;
-          setIsTyping(false);
+          setTyping(false);
         }
       }
     },
-    [t]
+    [t, setTyping]
   );
 
   const sendMessage = useCallback(
     async (content: string) => {
       const text = content.trim();
-      if (!text || isTyping) {
+      if (!text || typingRef.current) {
         return;
       }
 
@@ -168,14 +174,14 @@ export function useChat() {
       setMessages(prev => [...clearPreviousSuggestions(prev), { role: 'user', content: text }, ...formReply]);
       return formReply.length ? undefined : requestReply(text);
     },
-    [isTyping, requestReply, t]
+    [requestReply, t]
   );
 
   const retryLastMessage = useCallback(async () => {
-    if (isTyping) {
+    if (typingRef.current) {
       return;
     }
-    const lastUserMessage = [...messages].reverse().find(m => m.role === 'user');
+    const lastUserMessage = messagesRef.current.findLast(m => m.role === 'user');
     if (!lastUserMessage) {
       return;
     }
@@ -184,27 +190,29 @@ export function useChat() {
       return lastUserIndex === -1 ? prev : prev.slice(0, lastUserIndex + 1);
     });
     await requestReply(lastUserMessage.content);
-  }, [isTyping, messages, requestReply]);
+  }, [requestReply]);
 
   // Back to the main menu from anywhere: stops a streaming reply, no user bubble.
   const showOptions = useCallback(() => {
     abortRef.current?.abort();
     abortRef.current = null;
-    setIsTyping(false);
+    setTyping(false);
     setMessages(prev =>
       prev.at(-1)?.form === 'options'
         ? prev
         : [...clearPreviousSuggestions(prev), { role: 'assistant', content: t('chat.emptyTitle'), form: 'options' }]
     );
-  }, [t]);
+  }, [t, setTyping]);
 
   const clearHistory = useCallback(() => {
     abortRef.current?.abort();
     abortRef.current = null;
-    setIsTyping(false);
+    setTyping(false);
     setMessages([]);
-    fetch(`${BASE_URL}/api/history`, { method: 'DELETE', credentials: 'include' }).catch(() => undefined);
-  }, []);
+    fetch(`${BASE_URL}/api/history`, { method: 'DELETE', credentials: 'include' }).catch(error =>
+      console.error('Failed to clear chat history:', error)
+    );
+  }, [setTyping]);
 
   useEffect(() => () => abortRef.current?.abort(), []);
 

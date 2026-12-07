@@ -1,12 +1,14 @@
 import { HTTP_STATUS } from "@dival-sehgal/utils/http";
-import { ALLOWED_ORIGINS } from "../config";
+import { ALLOWED_ORIGINS, LOCAL_ORIGIN } from "../config";
 import { staticStream } from "./stream";
 
 /** Response helpers shared by every route: CORS, JSON and SSE. */
 
 export const getCorsHeaders = (req: Request) => {
     const origin = req.headers.get('Origin');
-    const allowedOrigin = origin && ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];
+    const workerIsLocal = ['localhost', '127.0.0.1'].includes(new URL(req.url).hostname);
+    const allowed = origin && (ALLOWED_ORIGINS.includes(origin) || (workerIsLocal && LOCAL_ORIGIN.test(origin)));
+    const allowedOrigin = allowed ? origin : ALLOWED_ORIGINS[0];
 
     return {
         'Access-Control-Allow-Origin': allowedOrigin,

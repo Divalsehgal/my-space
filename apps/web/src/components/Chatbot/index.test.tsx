@@ -187,4 +187,29 @@ describe('Chatbot Component', () => {
     expect(screen.getByRole('heading', { name: /portfolio assistant/i })).toBeInTheDocument();
     expect(mockSendMessage).not.toHaveBeenCalled();
   });
+
+  it('opens as a labelled dialog with the message box focused, and hands focus back on close', async () => {
+    render(
+      <>
+        <button type="button">opener</button>
+        <Chatbot />
+      </>,
+    );
+    const opener = screen.getByRole('button', { name: 'opener' });
+    opener.focus();
+    act(() => emitSiteEvent(SITE_EVENTS.openChat));
+
+    expect(screen.getByRole('dialog', { name: /portfolio assistant/i })).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByPlaceholderText(/ask a question/i)).toHaveFocus());
+
+    fireEvent.keyDown(window, { key: 'Escape' });
+    await waitFor(() => expect(opener).toHaveFocus());
+  });
+
+  it('marks the log busy while a reply is streaming', () => {
+    mockUseChat({ isTyping: true, messages: [{ role: 'user', content: 'Hi' }] });
+    render(<Chatbot />);
+    act(() => emitSiteEvent(SITE_EVENTS.openChat));
+    expect(screen.getByRole('log')).toHaveAttribute('aria-busy', 'true');
+  });
 });

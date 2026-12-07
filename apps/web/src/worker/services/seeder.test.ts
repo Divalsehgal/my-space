@@ -100,7 +100,7 @@ describe("seed handler", () => {
       CHAT_SESSIONS: { get: jest.fn(async () => null), put: jest.fn() },
     }) as unknown as Env;
   const post = (e: Env, path = "/api/seed", auth = "Bearer s") =>
-    seed(new Request(`https://w.dev${path}`, { method: "POST", headers: { Authorization: auth, Origin: "http://localhost:3000" } }), e);
+    seed(new Request(`https://w.dev${path}`, { method: "POST", headers: { Authorization: auth, Origin: "https://divalsehgal.vercel.app" } }), e);
 
   beforeEach(() => {
     jest.spyOn(console, "error").mockImplementation(() => undefined);
@@ -119,7 +119,7 @@ describe("seed handler", () => {
   it("seeds (forced) and echoes an allowed origin", async () => {
     const res = await post(env("s"), "/api/seed?force=1");
     expect(res.status).toBe(200);
-    expect(res.headers.get("Access-Control-Allow-Origin")).toBe("http://localhost:3000");
+    expect(res.headers.get("Access-Control-Allow-Origin")).toBe("https://divalsehgal.vercel.app");
     expect(await res.json()).toMatchObject({ success: true });
   });
 

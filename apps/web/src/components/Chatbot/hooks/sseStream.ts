@@ -46,17 +46,24 @@ export async function processStream(
   let buffer = '';
   let started = false;
 
+  // Tokens arrive far faster than a screen refreshes, and every update re-renders
+  // the markdown, so later updates are coalesced to one per animation frame.
+  let frame = 0;
+  const flush = () => {
+    frame = 0;
+    const next = reply;
+    // Read now, not inside the updater, which React may run after `started` flips.
+    const replaceLast = started;
+    setMessages(prev => (replaceLast ? [...prev.slice(0, -1), next] : [...prev, next]));
+    started = true;
+  };
+
   const commit = (next: StreamMessage) => {
     reply = next;
-    if (started) {
-      setMessages(prev => {
-        const updated = [...prev];
-        updated[updated.length - 1] = next;
-        return updated;
-      });
-    } else {
-      started = true;
-      setMessages(prev => [...prev, next]);
+    if (!started) {
+      flush();
+    } else if (!frame) {
+      frame = typeof requestAnimationFrame === 'function' ? requestAnimationFrame(flush) : (flush(), 0);
     }
   };
 
@@ -79,22 +86,32 @@ export async function processStream(
     }
   };
 
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) {
-      break;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) {
+        break;
+      }
+      buffer += decoder.decode(value, { stream: true });
+      const lines = buffer.split('\n');
+      buffer = lines.pop() ?? '';
+      for (const line of lines) {
+        consumeLine(line);
+      }
     }
-    buffer += decoder.decode(value, { stream: true });
-    const lines = buffer.split('\n');
-    buffer = lines.pop() ?? '';
-    for (const line of lines) {
-      consumeLine(line);
-    }
+  } catch (error) {
+    // Aborted or failed: a pending update must not overwrite whatever replaced this reply.
+    if (frame) {cancelAnimationFrame(frame);}
+    throw error;
   }
 
   if (buffer) {
     consumeLine(buffer);
   }
 
+  if (frame) {
+    cancelAnimationFrame(frame);
+    flush();
+  }
   return started;
 }

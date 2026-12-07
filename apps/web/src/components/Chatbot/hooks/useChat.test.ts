@@ -226,4 +226,35 @@ describe('useChat', () => {
       expect(consoleError).toHaveBeenCalledWith('Failed to fetch chat history:', expect.any(Error)),
     );
   });
+
+  it('ignores a second send while a reply is still being requested', async () => {
+    const fetchMock = jest.fn(async (_url: string, init?: RequestInit) =>
+      init?.method === 'POST' ? new Promise<Response>(() => undefined) : jsonResponse({ messages: [] }),
+    );
+    globalThis.fetch = fetchMock as unknown as typeof fetch;
+
+    const { result } = renderHook(() => useChat());
+    await act(async () => {
+      void result.current.sendMessage('first question');
+      void result.current.sendMessage('second question');
+    });
+
+    const posts = fetchMock.mock.calls.filter(([, init]) => init?.method === 'POST');
+    expect(posts).toHaveLength(1);
+    expect(result.current.messages.filter((m) => m.role === 'user')).toHaveLength(1);
+  });
+
+  it('keeps sendMessage and retryLastMessage stable while the conversation changes', async () => {
+    globalThis.fetch = jest.fn(async () => jsonResponse({ messages: [] })) as unknown as typeof fetch;
+    const { result } = renderHook(() => useChat());
+    const { sendMessage, retryLastMessage } = result.current;
+
+    await act(async () => {
+      await result.current.sendMessage('help');
+    });
+
+    expect(result.current.messages.length).toBeGreaterThan(0);
+    expect(result.current.sendMessage).toBe(sendMessage);
+    expect(result.current.retryLastMessage).toBe(retryLastMessage);
+  });
 });

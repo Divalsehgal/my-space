@@ -29,6 +29,8 @@ export const MAX_NAME_LENGTH = 120;
 export const MAX_EMAIL_LENGTH = 254;
 export const MAX_CONTACT_MESSAGE_LENGTH = 1000;
 export const MAX_CHAT_MESSAGE_LENGTH = 500;
+/** A chat request is one short message plus a page path; anything bigger is refused before it is parsed. */
+export const MAX_CHAT_BODY_BYTES = 4096;
 export const MAX_CONTACTS_PER_SESSION = 3;
 
 // ---- Retrieval ----

@@ -1,5 +1,5 @@
 import { HTTP_STATUS } from "@dival-sehgal/utils/http";
-import { RECENT_TURNS_FOR_CONTEXT } from "../constants/limits";
+import { MAX_CHAT_BODY_BYTES, RECENT_TURNS_FOR_CONTEXT } from "../constants/limits";
 import { FALLBACK_REPLY, OFF_TOPIC_REPLY, PRIVATE_DATA_REPLY, RATE_LIMIT_REPLY } from "../constants/replies";
 import type { ChatSession, ChatSource, Env, ModelMessage, Retrieval, WorkerContext } from "../types";
 import { buildModelMessages, runCompletion, streamCompletion } from "../services/llm";
@@ -78,6 +78,10 @@ export async function chat(req: Request, env: Env, ctx: WorkerContext): Promise<
     // A JSON content type forces a CORS preflight, so other sites can't post into a visitor's session with a plain form/fetch.
     if (!req.headers.get('Content-Type')?.toLowerCase().startsWith('application/json')) {
         return json({ error: 'Content-Type must be application/json' }, HTTP_STATUS.UNSUPPORTED_MEDIA_TYPE, {}, req);
+    }
+    // Content-Length is honest for browsers; a missing or oversized one never reaches the parser.
+    if (Number(req.headers.get('Content-Length') ?? 0) > MAX_CHAT_BODY_BYTES) {
+        return json({ error: 'Request too large' }, HTTP_STATUS.PAYLOAD_TOO_LARGE, {}, req);
     }
     const payload = await req.json().then((body) => (body && typeof body === 'object' ? body : undefined), () => undefined) as { message?: unknown; pagePath?: unknown } | undefined;
     if (!payload) {

@@ -1,5 +1,6 @@
 "use client";
 
+import { memo } from "react";
 import clsx from "clsx";
 import ReactMarkdown from "react-markdown";
 import { useT } from "@/i18n/client";
@@ -14,7 +15,7 @@ type ChatMessageProps = {
 };
 
 /** One chat bubble: the visitor's text, or the assistant's markdown reply. */
-export default function ChatMessage({ message, onRetry, onSuggest }: ChatMessageProps) {
+function ChatMessage({ message, onRetry, onSuggest }: ChatMessageProps) {
   const t = useT();
   const fromUser = message.role === "user";
   const suggestions = [
@@ -79,3 +80,6 @@ export default function ChatMessage({ message, onRetry, onSuggest }: ChatMessage
     </div>
   );
 }
+
+// Only the streaming bubble changes per token; memo keeps the rest from re-rendering their markdown.
+export default memo(ChatMessage);

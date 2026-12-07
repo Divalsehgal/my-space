@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useT } from "@/i18n/client";
 import { AnimatePresence, motion } from "framer-motion";
 import { useChat } from "../hooks/useChat";
 import ChatComposer from "./ChatComposer";
@@ -33,7 +34,9 @@ interface ChatPanelProps {
 
 export default function ChatPanel({ open, onClose, pendingMessage, onPendingSent }: Readonly<ChatPanelProps>) {
   const { messages, isTyping, sendMessage, retryLastMessage, clearHistory, showOptions } = useChat();
+  const t = useT();
   const scrollRef = useRef<HTMLDivElement>(null);
+  const windowRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (pendingMessage && open) {
@@ -41,6 +44,13 @@ export default function ChatPanel({ open, onClose, pendingMessage, onPendingSent
       onPendingSent?.();
     }
   }, [pendingMessage, open, sendMessage, onPendingSent]);
+
+  // Opening the chat puts the cursor in the message box, so it works from the keyboard.
+  useEffect(() => {
+    if (open) {
+      windowRef.current?.querySelector<HTMLInputElement>('input[name="message"]')?.focus();
+    }
+  }, [open]);
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -55,7 +65,7 @@ export default function ChatPanel({ open, onClose, pendingMessage, onPendingSent
     <AnimatePresence>
       {open && (
         // data-lenis-prevent: site smooth-scroll would otherwise scroll the page from wheel/touch here.
-        <motion.div key="chatbot-window" {...WINDOW_MOTION} className={styles["chat-panel"]} data-lenis-prevent>
+        <motion.div key="chatbot-window" ref={windowRef} role="dialog" aria-label={t("chat.assistantName")} {...WINDOW_MOTION} className={styles["chat-panel"]} data-lenis-prevent>
           <ChatHeader
             canClear={messages.length > 0}
             onClear={clearHistory}
@@ -63,7 +73,7 @@ export default function ChatPanel({ open, onClose, pendingMessage, onPendingSent
             onClose={onClose}
           />
 
-          <div ref={scrollRef} className={styles["chat-panel__messages"]} role="log" aria-live="polite" aria-relevant="additions text">
+          <div ref={scrollRef} className={styles["chat-panel__messages"]} role="log" aria-live="polite" aria-relevant="additions text" aria-busy={isTyping}>
             {messages.length === 0 && !isTyping && <ChatEmptyState onSuggest={sendMessage} />}
             {messages.map((message, index) =>
               message.role === "system" || message.content.length === 0 ? null : (
