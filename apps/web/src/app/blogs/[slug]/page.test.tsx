@@ -36,7 +36,7 @@ describe("blog post route", () => {
     (getContentfulPostBySlug as jest.Mock).mockResolvedValue(bare);
     const meta = await generateMetadata(params());
     expect(meta.description).toBeTruthy();
-    expect(meta.twitter).toMatchObject({ images: ["/og-image.jpg"] });
+    expect(meta.twitter).toMatchObject({ images: ["/blogs/b/twitter-image"] });
     (getContentfulPostBySlug as jest.Mock).mockResolvedValue(null);
     expect((await generateMetadata(params())).title).toBeTruthy();
   });

@@ -53,6 +53,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description,
     alternates: {
       canonical: url,
+      types: { "application/rss+xml": "/feed.xml" },
     },
     openGraph: {
       title: post.title,
@@ -66,14 +67,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [
         post.cover
           ? { url: post.cover, width: 1200, height: 630, alt: post.title }
-          : { url: "/og-image.jpg", width: 1200, height: 630, alt: post.title },
+          : { url: `${url}/opengraph-image`, width: 1200, height: 630, alt: post.title },
       ],
     },
     twitter: {
       card: "summary_large_image",
       title: post.title,
       description,
-      images: [post.cover || "/og-image.jpg"],
+      creator: "@divalsehgal",
+      images: [post.cover || `${url}/twitter-image`],
     },
   };
 }
@@ -94,7 +96,7 @@ export default async function BlogPostPage({ params }: Props) {
     "@id": `${postUrl}#article`,
     headline: post.title,
     description: post.description || undefined,
-    image: post.cover || `${SITE_URL}/og-image.jpg`,
+    image: post.cover || `${postUrl}/opengraph-image`,
     datePublished: post.date || undefined,
     dateModified: post.publishedAt || post.date || undefined,
     url: postUrl,

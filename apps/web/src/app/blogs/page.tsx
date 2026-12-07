@@ -16,6 +16,22 @@ export function generateMetadata(): Metadata {
     description: t("meta.blogDescription"),
     alternates: {
       canonical: "/blogs",
+      types: { "application/rss+xml": "/feed.xml" },
+    },
+    // Page-level openGraph/twitter replace the layout's wholesale, so repeat the image.
+    openGraph: {
+      type: "website",
+      url: "/blogs",
+      title: t("meta.blogTitle"),
+      description: t("meta.blogDescription"),
+      images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: t("meta.blogTitle") }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t("meta.blogTitle"),
+      description: t("meta.blogDescription"),
+      creator: "@divalsehgal",
+      images: ["/og-image.jpg"],
     },
   };
 }

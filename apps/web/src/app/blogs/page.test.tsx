@@ -20,7 +20,10 @@ describe("Blogs page", () => {
     expect(getViewCounts).toHaveBeenCalledWith(["p"]);
     const [posting] = stubProps(screen.getByTestId("JsonLd")).data.blogPost;
     expect(posting.datePublished).toBeUndefined();
-    expect(generateMetadata().alternates).toEqual({ canonical: "/blogs" });
+    const meta = generateMetadata();
+    expect(meta.alternates).toEqual({ canonical: "/blogs", types: { "application/rss+xml": "/feed.xml" } });
+    expect(meta.openGraph).toMatchObject({ url: "/blogs", title: "Blog" });
+    expect(meta.twitter).toMatchObject({ title: "Blog" });
   });
 
   it("handles a missing post list", async () => {
