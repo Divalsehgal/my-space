@@ -1,5 +1,6 @@
 {
-  "buildCommand": "yarn build",
+  "buildCommand": "yarn turbo build --filter=web",
+  "ignoreCommand": "npx turbo-ignore web",
   "env": {
     "NODE_ENV": "production"
   }

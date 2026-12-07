@@ -5,14 +5,28 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
+  # Two independent legs in parallel: static checks and the test suite share no
+  # outputs, so each gets its own runner and the job takes as long as the slower.
   verify:
-    name: Lint, typecheck, test
+    name: Verify (${{ matrix.name }})
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: static
+            tasks: lint lint:style typecheck
+          - name: test
+            tasks: test:coverage
     steps:
       - uses: actions/checkout@v4
 
@@ -48,16 +62,21 @@ jobs:
           CONTENTFUL_SPACE_ID: ${{ secrets.CONTENTFUL_SPACE_ID }}
           CONTENTFUL_ACCESS_TOKEN: ${{ secrets.CONTENTFUL_ACCESS_TOKEN }}
 
-      - run: yarn lint
-      - run: yarn lint:style
-      - run: yarn typecheck
+      # Turbo's local cache survives between runs, so unchanged workspaces
+      # (and their coverage output) are replayed instead of re-executed.
+      - uses: actions/cache@v4
+        with:
+          path: .turbo/cache
+          key: turbo-${{ matrix.name }}-${{ github.sha }}
+          restore-keys: turbo-${{ matrix.name }}-
 
-      # Writes <workspace>/coverage/lcov.info for every tested workspace
-      # (referenced by sonar-project.properties); the sonarqube job reuses
-      # them instead of running the suite a second time.
-      - run: yarn test:coverage
+      # turbo runs each leg's tasks in parallel. test:coverage writes <workspace>/coverage/lcov.info
+      # (referenced by sonar-project.properties); the sonarqube job reuses them
+      # instead of running the suite a second time.
+      - run: yarn turbo run ${{ matrix.tasks }} --log-order=grouped
 
       - uses: actions/upload-artifact@v4
+        if: matrix.name == 'test'
         with:
           name: coverage
           path: |
@@ -69,7 +88,9 @@ jobs:
   build:
     name: Build
     runs-on: ubuntu-latest
-    needs: verify
+    timeout-minutes: 15
+    # Independent of `verify`: both only need the install, so they run side by
+    # side and the pipeline takes as long as the slower one, not the sum.
     steps:
       - uses: actions/checkout@v4
 
@@ -87,7 +108,16 @@ jobs:
       # CONTENTFUL_PREVIEW_ACCESS_TOKEN set as repo secrets (Settings ->
       # Secrets and variables -> Actions) — pages are statically generated
       # from live Contentful data at build time.
-      - run: yarn build
+      # Persist Next's incremental compile cache between runs.
+      - uses: actions/cache@v4
+        with:
+          path: apps/web/.next/cache
+          key: next-${{ hashFiles('yarn.lock') }}-${{ github.sha }}
+          restore-keys: next-${{ hashFiles('yarn.lock') }}-
+
+      # --filter=web: the quiz app is a separate Contentful widget with its own
+      # deploy; building it here only added time.
+      - run: yarn turbo build --filter=web
         env:
           CONTENTFUL_SPACE_ID: ${{ secrets.CONTENTFUL_SPACE_ID }}
           CONTENTFUL_ACCESS_TOKEN: ${{ secrets.CONTENTFUL_ACCESS_TOKEN }}
@@ -98,7 +128,23 @@ jobs:
       # the same secrets as the build.
       # Runs the locked @playwright/test devDependency's CLI rather than
       # letting npx fetch an unpinned package.
+      - id: playwright-version
+        run: echo "version=$(yarn --silent playwright --version)" >> "$GITHUB_OUTPUT"
+        working-directory: apps/web
+
+      - id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright-version.outputs.version }}
+
       - run: yarn playwright install --with-deps chromium
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        working-directory: apps/web
+
+      # Browser binaries are cached, but the OS libraries are not.
+      - run: yarn playwright install-deps chromium
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
         working-directory: apps/web
 
       - run: yarn workspace web test:e2e
@@ -118,6 +164,7 @@ jobs:
   sonarqube:
     name: SonarQube Cloud
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     needs: verify
     # Secrets aren't available to PRs from forks or to Dependabot, so the scan
     # would only fail there; it still runs (and must pass) on main and on PRs
